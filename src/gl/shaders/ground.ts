@@ -1,0 +1,24 @@
+// The rock the door stands on, lit by it (place 0), and the name in the open sky at the end (place 1).
+export const GROUND = /* glsl */ `
+precision highp float; in vec2 v; out vec4 o; uniform vec4 view; uniform float t, place, a1, a2, line, open, hw, sink, foot, night, flash; uniform vec2 eye, mouse, orb; uniform sampler2D g, w;
+float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+float fb(vec2 p){ return n2(p) * 0.52 + n2(p * 2.1 + 7.3) * 0.28 + n2(p * 4.4 + 1.9) * 0.20; }
+float lay(float k, vec2 q){ return texture(g, vec2(q.x, (k + clamp(q.y, 0.002, 0.998)) * 0.2)).r; }
+const vec3 COOL = vec3(0.70, 0.93, 0.95), LAMP = vec3(0.90, 1.0, 0.99);
+vec4 hero(vec2 P){ vec2 S = vec2(P.x, P.y - sink * 150.0); float dep = clamp((S.y - 760.0) / 320.0, 0.0, 1.0); vec2 q = vec2((S.x + eye.x * -(1.0 + 15.0 * dep * dep) - 960.0) / 1940.0 + 0.5, (S.y + eye.y * 5.0 * dep - float(600)) / float(480)); q.x = 1.0 - abs(1.0 - mod(q.x, 2.0)); float low = (view.y + view.w - 600.0) / 480.0; if (low > 1.0 && q.y > 0.5) q.y = 0.5 + (q.y - 0.5) * 0.5 / (low - 0.5);
+  float mist = fb(vec2(S.x * 0.0034 - t * 0.030, S.y * 0.0105 + t * 0.010) + 0.9 * fb(S * 0.0021 + t * 0.012)), A = lay(0.0, q), B = lay(1.0, q), C = lay(2.0, q), M = q.y > 0.996 ? 1.0 : smoothstep(0.35, 0.65, lay(3.0, q)), V = lay(4.0, q); A = A * A * 2.2; B = B * B * 2.2; C = C * C * 1.6;
+  float dx = max(0.0, abs(S.x - 959.5) - hw), dd = length(vec2(dx, max(0.0, S.y - 840.0) * 1.4)), on = line * (1.0 - open) * 0.8 + open, air = (exp(-dd / 120.0) * 0.30 + exp(-dd / 420.0) * 0.30) * on;
+  vec3 hz = vec3(0.022, 0.040, 0.044) * night + vec3(0.030, 0.048, 0.050) * (mist - 0.4) * night + LAMP * air * (0.30 + 0.30 * mist); float a = smoothstep(560.0, 770.0, S.y + 70.0 * (mist - 0.5)) * 0.94 * night; vec4 acc = vec4(hz * a, a);
+  if (q.y > 0.0) { float lit = A * open + B * line * (1.0 - open); lit = pow(lit, 0.74) * 2.05 / (1.0 + lit * 0.9); vec2 mv = (P - mouse) * vec2(1.0, 1.9); float hand = exp(-dot(mv, mv) / 42000.0) * night; vec3 c = COOL * C * (0.185 * night + 0.36 * hand) + LAMP * lit + vec3(0.45, 0.42, 0.85) * C * flash * 0.8;
+    float rx = q.x * 2.0 - 1.0, ridge = (765.0 + rx * (11.5 + rx * (-137.3 + rx * (-0.9 + rx * (40.5 + rx * (-0.1 + rx * 2.3)))))), far = exp(-max(0.0, q.y * float(480) + float(600) - ridge - 4.0) / 34.0); c = mix(c, hz, clamp(far, 0.0, 1.0)); c = mix(c, hz * 1.3, smoothstep(0.50, 0.82, mist) * 0.30 * smoothstep(1.1, 0.1, q.y)); c *= 1.0 - 0.30 * smoothstep(0.55, 1.05, q.y); acc = vec4(mix(acc.rgb, c, M), mix(acc.a, 1.0, M)); }
+  // the threshold: the same ground runs on through the doorway and thins out into the land beyond; only the frame is cut, and near rocks hide its foot
+  float stand = 1.0 - smoothstep(0.0, 0.16, sink), X = abs(P.x - 959.5), wob = 26.0 * (fb(vec2(S.x * 0.016, S.y * 0.03)) - 0.5) + 10.0 * (mist - 0.5), in1 = smoothstep(hw + 0.8, hw - 0.4, X), deep = pow(smoothstep(610.0, 826.0, S.y + 3.2 * wob), 1.35), rocks = mix(1.0, smoothstep(0.35, 0.65, V), smoothstep(822.0, 830.0, P.y));
+  float cutA = in1 * step(P.y, foot) * mix(1.0, 1.0 - deep, stand), post = smoothstep(1.6, 0.5, abs(X - hw)) * step(P.y, sink > 0.001 ? foot : 850.0) * mix(1.0, rocks * smoothstep(850.0, 826.0, P.y), stand);
+  acc.rgb *= 1.0 - in1 * stand * 0.45 * smoothstep(832.0, 770.0, S.y); acc *= 1.0 - max(cutA, post); return acc * (1.0 - smoothstep(0.35, 1.0, sink)) * smoothstep(0.0, 0.40, night); }
+vec4 last(vec2 P){ vec4 acc = vec4(0.0); vec2 wu = vec2((P.x + eye.x * -7.0) / 1920.0, (P.y + eye.y * 4.0 - 400.0) / 700.0), c = clamp(wu, 0.0, 1.0); float on = mix(a1, a2, smoothstep(996.0, 1030.0, P.x)), e = smoothstep(-0.10, 0.10, wu.y) * smoothstep(1.10, 0.92, wu.y), wait = 1.0 - max(a1, a2);
+  float gl = (textureLod(w, c, 4.0).a * 0.14 + textureLod(w, c, 5.4).a * 0.40 + textureLod(w, c, 6.6).a * 0.62) * on * e, wide = (textureLod(w, c, 7.6).a + textureLod(w, c, 8.6).a * 1.1) * on * e; acc.rgb += LAMP * vec3(0.86, 1.0, 1.0) * (gl * 0.105 + wide * 0.085);
+  if (wu.y > 0.0 && wu.y < 1.0) { float L = textureLod(w, wu, 0.0).a * on; vec2 mv = P - mouse; float hand = exp(-dot(mv, mv) / 52000.0), fall = smoothstep(860.0, 700.0, P.y); vec3 k = mix(vec3(0.66, 0.78, 0.785), vec3(0.965, 1.0, 0.995), clamp(0.55 * fall + 0.35 + 0.6 * hand, 0.0, 1.0)); acc = vec4(mix(acc.rgb, k, L), max(acc.a, L)); }
+  return acc; }
+void main(){ vec2 P = view.xy + vec2(v.x, 1.0 - v.y) * view.zw; vec4 acc = place < 0.5 ? hero(P) : last(P); acc.rgb += (h1(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * 0.030 * acc.a; o = vec4(clamp(acc.rgb, 0.0, 1.0), clamp(acc.a, 0.0, 1.0)); }
+`;
