@@ -126,7 +126,7 @@ export function Process() {
           <p className="hw-i" aria-hidden="true">
             <span>{i ? `0${i}` : ''}</span>
           </p>
-          <h2 className="hw-w display" aria-label={w.name}>
+          <h2 className="hw-w" aria-label={w.name}>
             <Letters className="ch">{w.name}</Letters>
           </h2>
           <p className="hw-p">{w.text}</p>
@@ -146,7 +146,7 @@ const tilt = (e: MouseEvent<HTMLElement>, rest = false) => {
 export function Work() {
   return (
     <section aria-label="Selected work" className="work">
-      <h2 className="title display">
+      <h2 className="title">
         {site.work[0]}
         <br />
         <span>
@@ -166,11 +166,11 @@ export function Work() {
               <span className="wk-no" aria-hidden="true">
                 0{i + 1}
               </span>
-              <h3 className="wk-nm display">
+              <h3 className="wk-nm">
                 {p.name}
               </h3>
               <div className="wk-tx">
-                <p className="wk-hd display">
+                <p className="wk-hd">
                   {p.line}
                 </p>
                 <p className="wk-ds">{p.text}</p>
@@ -236,7 +236,7 @@ export function Work() {
 export function Experience() {
   return (
     <section aria-label="Experience" className="experience">
-      <h2 className="title display">
+      <h2 className="title">
         {site.experience[0]}
         <br />
         <span>
@@ -252,7 +252,7 @@ export function Experience() {
                 <span className={j.to === 'to now' ? 'now-dot' : undefined}>{j.to}</span>
               </p>
               <div>
-                <h3 className="display">
+                <h3>
                   {j.role}
                 </h3>
                 <p className="xp-o">{j.company}</p>
@@ -283,7 +283,7 @@ export function Skills() {
   const f = site.facts;
   return (
     <section aria-label="Skills" className="skills">
-      <h2 className="title display">
+      <h2 className="title">
         {site.skillsTitle[0]}
         <br />
         <span>
@@ -296,9 +296,9 @@ export function Skills() {
             <div className="glass-sheet" aria-hidden="true" />
             <div className="panel-in">
               <div>
-                <span className="label">
+                <h3 className="label">
                   <b>(01)</b> Fundamentals
-                </span>
+                </h3>
                 <p className="with-icon">
                   <span className="chip-i" aria-hidden="true">
                     <Icon name="C++" />
@@ -377,7 +377,7 @@ export function Footer({ time }: { time: string }) {
       <div className="fp">
         <div className="fp-in">
           <div className="fp-c fp-a">
-            <h2 className="display">
+            <h2>
               {f.title[0]}
               <br />
               <span>
@@ -399,7 +399,7 @@ export function Footer({ time }: { time: string }) {
                 ['Skills', 'skills'],
               ] as const
             ).map(([name, id]) => (
-              <a key={id} className="fx-r display" {...link(id)}>
+              <a key={id} className="fx-r" {...link(id)}>
                 {name}
               </a>
             ))}
@@ -407,7 +407,7 @@ export function Footer({ time }: { time: string }) {
           <nav className="fp-c" aria-label="Elsewhere">
             <span>Elsewhere</span>
             {ways.map(([name, href]) => (
-              <Out key={name} className="fx-r display" href={href}>
+              <Out key={name} className="fx-r" href={href}>
                 {name}
                 <Arrow />
               </Out>
@@ -416,11 +416,11 @@ export function Footer({ time }: { time: string }) {
           <div className="fp-c">
             <span>Say hello</span>
             {site.email && (
-              <Out className="fx-r display mail" href={`mailto:${site.email}`}>
+              <Out className="fx-r mail" href={`mailto:${site.email}`}>
                 {site.email}
               </Out>
             )}
-            <Out className="fx-r display" href={site.resume}>
+            <Out className="fx-r" href={site.resume}>
               My resume
               <Arrow />
             </Out>

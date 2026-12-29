@@ -146,7 +146,8 @@ function process(tl: TL, $: Find) {
   on(tl, main(0.565), main(0.635), S, { bars: 1 });
   for (let i = 0; i < words.length - 2; i++) on(tl, center(i) + step * 0.2, center(i) + step * 0.8, S, { step: i + 1 });
   on(tl, work(0), work(400), S, { bars: 0 });
-  on(tl, main(0.63), main(0.69), S.glow, { on: 1 });
+  // the light grows while the dust of the portrait pours into it
+  on(tl, main(0.595), main(0.65), S.glow, { on: 1 });
 }
 
 /** Projects: a point of light becomes a line, the line opens into a window, and closes again at the end. */

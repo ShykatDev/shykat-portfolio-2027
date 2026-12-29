@@ -27,7 +27,7 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
                 goTo(id);
               }}
             >
-              <span className="display">{name}</span>
+              <span>{name}</span>
               <span aria-hidden="true" className="menu-arrow">
                 →
               </span>

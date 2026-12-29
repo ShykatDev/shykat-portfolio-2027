@@ -2,7 +2,7 @@ import { site } from '@/content/site';
 import { titleFont } from './pass';
 
 /** Where the big name in the footer stands, shared by the dust, the sky and the plain text. */
-export const NAME = { size: 164, track: -0.035, base: 846, gap: 26, mid: 1018 };
+export const NAME = { size: 164, track: -0.035, base: 846, gap: 26, mid: 1026.5 };
 
 /** Writes the name into a picture whose corner lies at ox, oy on the stage. */
 export function writeName(x: CanvasRenderingContext2D, ox: number, oy: number) {

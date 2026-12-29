@@ -12,11 +12,12 @@ export const door = { open: 0, shrink: 0, seen: 1, dim: 1, zoom: 0, land: 0, hal
 export function setDoor() {
   const { load, intro, cube: c } = S,
     D = door;
-  D.shrink = smooth((c - 0.18) / 0.24);
+  // the frame is a perfect square before the dust in nameCube.ts has built the cube in it
+  D.shrink = smooth((c - 0.1) / 0.2);
   D.open = Math.max(S.still && intro >= 1 ? 1 : swing((intro - 0.44) / 0.33), intro >= 1 ? smooth(c / 0.05) : 0, D.shrink);
   D.seen = 1 - smooth((c - 0.49) / 0.09);
   D.dim = 1 - smooth((c - 0.39) / 0.12);
-  D.zoom = smooth((c - 0.1) / 0.31);
+  D.zoom = smooth((c - 0.06) / 0.235);
   D.land = load >= 1 ? smooth(intro / 0.22) : 0;
   D.half = 1.2 + (DOOR.HALF - 1.2) * D.open;
   D.tip = DOOR.SILL * load;

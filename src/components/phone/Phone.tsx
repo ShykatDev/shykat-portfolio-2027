@@ -23,7 +23,7 @@ const MENU = [
 ];
 
 const Title = ({ lines }: { lines: string[] }) => (
-  <h2 className="ph-title display rise">
+  <h2 className="ph-title rise">
     {lines[0]}
     <br />
     <span>
@@ -147,7 +147,7 @@ export default function Phone({ live }: { live: boolean }) {
       </header>
       <nav id="ph-menu" className="ph-menu" data-open={open} aria-label="Menu" inert={!open}>
         {MENU.map(([name, id]) => (
-          <a key={id} href={`#${id}`} className="display" onClick={() => setOpen(false)}>
+          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
             {name}
           </a>
         ))}
@@ -158,7 +158,7 @@ export default function Phone({ live }: { live: boolean }) {
       </nav>
       <main>
         <section className="ph-hero" aria-label="Hello">
-          <h1 className="display in fade">
+          <h1 className="in fade">
             {site.name[0]}
             <br />
             {site.name[1]}
@@ -220,7 +220,7 @@ export default function Phone({ live }: { live: boolean }) {
               <li key={s.name}>
                 <span className="ph-no">0{i + 1}</span>
                 <div className="rise">
-                  <h3 className="display">
+                  <h3>
                     {s.name}
                   </h3>
                   <p>{s.text}</p>
@@ -240,13 +240,13 @@ export default function Phone({ live }: { live: boolean }) {
                 </div>
               </div>
               <div className="rise">
-                <h3 className="display">
+                <h3>
                   <span className="ph-no">0{i + 1}</span>
                   <span>
                     {p.name}
                   </span>
                 </h3>
-                <p className="ph-hd display">
+                <p className="ph-hd">
                   {p.line}
                 </p>
                 <p>{p.text}</p>
@@ -298,7 +298,7 @@ export default function Phone({ live }: { live: boolean }) {
                 <p className="ph-date">
                   {j.from} <span className={j.to === 'to now' ? 'now-dot' : undefined}>{j.to}</span>
                 </p>
-                <h3 className="display">
+                <h3>
                   {j.role}
                 </h3>
                 <p className="ph-org">{j.company}</p>
@@ -344,7 +344,7 @@ export default function Phone({ live }: { live: boolean }) {
       <footer className="ph-foot" id="contact" aria-label="Contact">
         <div className="ph-end rise">
           <div className="glass-sheet" aria-hidden="true" />
-          <h2 className="display">
+          <h2>
             {f.title[0]}
             <br />
             <span className="faint">
@@ -357,7 +357,7 @@ export default function Phone({ live }: { live: boolean }) {
           </p>
           <div className="ph-ways">
             {site.email && (
-              <Out className="display" href={`mailto:${site.email}`}>
+              <Out href={`mailto:${site.email}`}>
                 {site.email}
               </Out>
             )}
@@ -370,7 +370,7 @@ export default function Phone({ live }: { live: boolean }) {
                 ['My resume', site.resume],
               ] as const
             ).map(([name, href]) => (
-              <Out key={name} className="display" href={href}>
+              <Out key={name} href={href}>
                 <span>
                   {name}
                 </span>

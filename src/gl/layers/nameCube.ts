@@ -144,7 +144,7 @@ export function nameCubeLayer(onReady: () => void): Layer {
       u.uPix.value = px;
       u.uShow.value = show;
       u.uSplit.value = (door.gap - DOOR.SHUT) / UNIT;
-      u.uK.value = ip < 1 ? (S.still ? 0 : 0.64 * Math.pow(1 - clamp((ip - 0.015) / 0.47), 2.1)) : Math.pow(clamp((c - 0.05) / 0.39), 1.12);
+      u.uK.value = ip < 1 ? (S.still ? 0 : 0.64 * Math.pow(1 - clamp((ip - 0.015) / 0.47), 2.1)) : Math.pow(clamp((c - 0.05) / 0.39), 1.5);
       u.uAng.value = (-Math.PI / 2) * turn;
       u.uTilt.value = 0.34 * Math.sin(Math.PI * turn);
       if (c > 0 && c < 1) fitCube(u.uAng.value, u.uTilt.value, u.uBox.value);

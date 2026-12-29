@@ -218,7 +218,7 @@ export default function Desktop() {
       </div>
       <canvas className="gl-front" aria-hidden="true" />
       <div className="stage over">
-        <div className="count display" aria-hidden="true">
+        <div className="count" aria-hidden="true">
           <b>000</b>
           <span>%</span>
         </div>

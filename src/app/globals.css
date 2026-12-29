@@ -1,26 +1,38 @@
+/* ---- typography: Lexend for headings, DM Sans for everything else.
+   The name is also drawn on canvases: keep titleFont in gl/pass.ts the same as .display. */
+:root {
+  --font-heading: 'Lexend', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+}
+
 /* ---- everywhere */
 *, *::before, *::after { box-sizing: border-box; }
 html { background: #040809; color: #ededed; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
+body { margin: 0; font-family: var(--font-body); font-weight: var(--weight-regular); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, .display { font-family: var(--font-heading); font-weight: var(--weight-semibold); }
+h3 { font-family: var(--font-heading); font-weight: var(--weight-medium); }
+b, strong { font-weight: inherit; }
 ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 canvas { display: block; }
-.display { font-family: 'Lexend Variable', system-ui, sans-serif; font-weight: 300; }
-.label { font-size: var(--t12, 12px); letter-spacing: 0.06em; text-transform: uppercase; color: #a9b2b2; }
-.label b { font-weight: inherit; color: #e6e6e6; }
+.label { font-weight: var(--weight-medium); font-size: var(--t12, 12px); letter-spacing: 0.06em; text-transform: uppercase; color: #a9b2b2; }
+.label b { color: #e6e6e6; }
 .soft { font-size: var(--t13, 14px); color: #b3bbbb; }
 .bright { color: #ededed; }
 .faint { color: #98a3a3; }
 .stars { display: flex; gap: 3px; }
 .glass { background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.01) 55%), rgba(6,12,14,.55); -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
 .glass-sheet, .card-glass { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.01) 55%), rgba(5,10,12,.62); -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%); }
-.hero-cta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border: 1px solid rgba(255,255,255,.28); font-size: var(--t13, 14px); font-weight: 500; letter-spacing: .04em; background: rgba(255,255,255,.02); transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border: 1px solid rgba(255,255,255,.28); font-size: var(--t13, 14px); font-weight: var(--weight-medium); letter-spacing: .04em; background: rgba(255,255,255,.02); transition: background .25s ease, color .25s ease, border-color .25s ease; }
 .hero-cta.solid, .hero-cta:hover { background: #ededed; color: #0b1012; border-color: #ededed; }
 :is(a, button, li):focus-visible { outline: 2px solid #ededed; outline-offset: 4px; }
-.letter-mark { font-size: 12px; font-weight: 600; }
-.chip { display: flex; align-items: center; gap: 10px; height: 36px; padding-right: 8px; font-size: var(--t12, 13px); line-height: 1.2; color: #98a3a3; }
+.letter-mark { font-size: 12px; font-weight: var(--weight-semibold); }
+.chip { font-weight: var(--weight-medium); display: flex; align-items: center; gap: 10px; height: 36px; padding-right: 8px; font-size: var(--t12, 13px); line-height: 1.2; color: #98a3a3; }
 .chip-i { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.015); }
 .chip.now { color: #ededed; }
 .chip.now .chip-i, .with-icon .chip-i { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.06); }
