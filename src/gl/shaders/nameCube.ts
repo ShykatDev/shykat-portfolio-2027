@@ -87,6 +87,8 @@ void main(){
   vAlpha = mix(depth * mix(0.72, 0.65, k), mote, aMote) * lit * uShow;
   vAlpha *= (0.9 + 0.1 * sin(t * 1.7 + aRnd.x * 40.0)) / (1.0 + vBlur * 2.0);
   float size = uSize * uPix * mix(0.55 + aRnd.w * 0.9, (0.5 + aRnd.w * 0.8) * 30.0 / uSize, aMote) * (1.0 + vBlur * 1.6) / away;
+  // the letters are thin: while the grains still are the name they stay small and faint, or it would look bolder than the real one
+  float rest = (1.0 - smoothstep(0.0, 0.35, k)) * (1.0 - aMote); size *= mix(1.0, 0.6, rest); vAlpha *= mix(1.0, 0.14, rest);
   vAlpha *= min(1.0, size / 1.6); gl_PointSize = max(1.6, size);
 }
 `;

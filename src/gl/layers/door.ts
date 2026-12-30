@@ -102,7 +102,7 @@ function line(): Layer {
         loading = S.load < 1,
         c = DOOR.CENTER;
       if (D.seen < 0.003) return false;
-      const top = loading ? Math.min(0, view.y) : D.top + (D.land < 1 || D.top < 1 ? Math.min(0, view.y) * (1 - D.top / DOOR.TOP) : 0);
+      const top = loading ? Math.min(0, view.y) : D.top + (D.land < 1 || D.top < 1 ? Math.min(0, view.y) * (1 - D.top / D.frame) : 0);
       u.t.value = t;
       u.px.value = px;
       u.beam.value = loading ? 1 : clamp(1 - D.open / 0.12) * D.seen * D.dim;

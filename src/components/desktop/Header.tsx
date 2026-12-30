@@ -61,8 +61,6 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
               <b />
             </span>
           ))}
-          <span className="nv nv1" aria-hidden="true" />
-          <span className="nv nv2" aria-hidden="true" />
         </button>
         <Out href={site.resume} className="resume-btn glass up" data-at="0.42">
           {site.nav.resume}

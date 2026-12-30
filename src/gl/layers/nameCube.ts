@@ -111,7 +111,7 @@ export function nameCubeLayer(onReady: () => void): Layer {
     const [first, last] = site.name;
     x.fillText(first, 960 - DOOR.SHUT - x.measureText(first).width, base);
     x.fillText(last, 960 + DOOR.SHUT, base);
-    const on = brightPixels(x, w, h, 100);
+    const on = brightPixels(x, w, h, 190);
     for (let i = 0; i < N; i++) {
       const k = on[Math.floor(rnd() * on.length)] ?? 0;
       name[i * 3] = ((k % w) + rnd() - 960) / UNIT;

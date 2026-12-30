@@ -36,7 +36,7 @@ html:has(.desk) { scroll-behavior: auto; }
 .ph-card > div:not(.glass-sheet) { position: relative; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; }
 .ph-card > .ph-two:not(.glass-sheet) { flex-direction: row; justify-content: space-between; align-items: flex-end; }
 .ph-two > div { display: flex; flex-direction: column; gap: 6px; }
-.ph-two strong { font-family: var(--font-heading); font-weight: var(--weight-medium); font-size: 20px; line-height: 1.3; color: #ededed; }
+.ph-two strong { font-family: var(--font-heading); font-weight: var(--weight-subtitle); font-size: 20px; line-height: 1.3; color: #ededed; }
 .ph-years { flex: none; align-items: flex-end; }
 .ph-years b { font-weight: var(--weight-regular); font-size: 50px; line-height: 1; letter-spacing: -.03em; color: #ededed; }
 .ph-card li { display: flex; justify-content: space-between; padding: 9px 0; font-size: 15px; }

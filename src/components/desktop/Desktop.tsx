@@ -8,7 +8,7 @@ import { nextScene, paintBuddy, resetBuddy } from '@/dust/buddy';
 import { BUDDY_SAYS, statusNow, type Status } from '@/dust/status';
 import { createWorld, type World } from '@/gl/world';
 import { createCursor } from '@/motion/cursor';
-import { setDoor } from '@/motion/door';
+import { door, FRAME, setDoor } from '@/motion/door';
 import { buildFooter } from '@/motion/footer';
 import { goTo } from '@/motion/go';
 import { SECTIONS, TOTAL, type SectionId } from '@/motion/map';
@@ -63,6 +63,7 @@ export default function Desktop() {
     const el = root.current!,
       one = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!,
       html = document.documentElement;
+    door.frame = FRAME.desktop;
     Object.assign(S, FRESH, {
       glow: { x: 960, y: 676, spill: 1, on: 0, dim: 1 },
       still: matchMedia('(prefers-reduced-motion: reduce)').matches,

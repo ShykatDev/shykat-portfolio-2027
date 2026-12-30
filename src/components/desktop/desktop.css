@@ -54,13 +54,7 @@ html.locked { overflow: hidden; }
 .menu-btn[aria-expanded=true] .mb-f i { transform: none; }
 .nb { left: 19px; top: 18.25px; width: 22px; height: 1.5px; opacity: 0; }
 .nb b { position: absolute; inset: 0; background: #dce8e8; transition: transform .5s cubic-bezier(.6,0,.15,1), background .3s ease; }
-.nv { width: 1.5px; height: 7.5px; background: #f8fefe; transform: scaleY(0); transform-origin: 50% 0; transition: transform .34s cubic-bezier(.6,0,.15,1); }
-.nv1 { left: 8px; top: 12.25px; transition-delay: .1s; }
-.nv2 { left: 28.5px; top: 18.25px; }
-.menu-btn:is(:hover, :focus-visible) .nv { transform: none; }
-.menu-btn:hover .nv1 { transition-delay: 0s; }
-.menu-btn:hover .nv2 { transition-delay: .14s; }
-.menu-btn[aria-expanded=true] .nv { transform: scaleY(0); transition-delay: 0s; transition-duration: .18s; }
+.menu-btn:is(:hover, :focus-visible) .nb b { background: #fff; }
 .menu-btn[aria-expanded=true] .nb1 b { transform: translate(4.5px,6px) rotate(45deg) scaleX(1.55); transition-delay: .12s; }
 .menu-btn[aria-expanded=true] .nb2 b { transform: scaleX(0); }
 .menu-btn[aria-expanded=true] .nb3 b { transform: translate(-4.5px,-6px) rotate(-45deg) scaleX(1.55); transition-delay: .12s; }
@@ -78,6 +72,8 @@ html.locked { overflow: hidden; }
 .menu-time { font-weight: var(--weight-medium); margin-top: 20px; display: flex; justify-content: space-between; font-size: var(--t14); color: #98a3a3; }
 
 /* ---- hero */
+/* the lines along both edges of the navbar and of the bottom links */
+.hline { position: absolute; left: calc(-1 * var(--wide)); right: calc(-1 * var(--wide)); height: 1px; background: rgba(255,255,255,.07); }
 .name > * { position: absolute; top: 426px; font-size: 108px; letter-spacing: -.035em; line-height: .9; white-space: nowrap; opacity: var(--born, 0); }
 .name h1 { right: 960px; }
 .name div { left: 960px; }
@@ -110,7 +106,7 @@ html.locked .hint { opacity: 0 !important; }
 .rule-2 { left: 511px; }
 .card-col { position: relative; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; }
 .card-col > div { display: flex; flex-direction: column; gap: 10px; }
-.card-col strong { font-size: 21px; font-family: var(--font-heading); font-weight: var(--weight-medium); letter-spacing: -.01em; }
+.card-col strong { font-size: 21px; font-family: var(--font-heading); font-weight: var(--weight-subtitle); letter-spacing: -.01em; }
 .card-col p { font-size: var(--t15); line-height: 1.55; color: #d6d6d6; }
 .card-col .bright { font-size: var(--t14); }
 .card-col .years { flex-direction: row; align-items: baseline; gap: 8px; }

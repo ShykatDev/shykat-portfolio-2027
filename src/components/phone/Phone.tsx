@@ -9,7 +9,7 @@ import { site } from '@/content/site';
 import { statusNow, type Status } from '@/dust/status';
 import { createPhoneWorld } from '@/gl/phone';
 import { smooth } from '@/lib/math';
-import { setDoor } from '@/motion/door';
+import { door, FRAME, setDoor } from '@/motion/door';
 import { measure, S } from '@/motion/state';
 import './phone.css';
 
@@ -56,6 +56,7 @@ export default function Phone({ live }: { live: boolean }) {
     const el = root.current!,
       canvas = el.querySelector<HTMLCanvasElement>('.ph-sky')!,
       still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    door.frame = FRAME.phone;
     Object.assign(S, { load: 0, intro: 0, cube: 0, sky: 0, landed: false, foot: 0, menu: false, still, slow: true });
     const place = () => measure(canvas.clientWidth, canvas.clientHeight, true);
     place();

@@ -18,6 +18,10 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-ui">
+        {/* the top and bottom edge of the navbar, then of the links below */}
+        {[40, 77, 1002, 1039].map((y) => (
+          <i key={y} aria-hidden="true" className="hline" style={{ top: y }} />
+        ))}
         <div className="sides">
           <p>
             {site.hero.lines.map((line, i) => (

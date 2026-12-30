@@ -1,13 +1,16 @@
 import { smooth, swing } from '@/lib/math';
 import { S } from './state';
 
-/** The doorway: half its width when open, its top, and the floor it stands on. */
+/** The doorway: half its width when open, the top of the room behind it, and the floor it stands on. */
 export const DOOR = { SHUT: 14, HALF: 127.5, TOP: 78, SILL: 840, CENTER: 959.5 };
 const BOX = { top: 412.5, bottom: 667.5 },
   DROP = 70;
 
-/** The door at this moment, worked out from the opening and the scroll. */
-export const door = { open: 0, shrink: 0, seen: 1, dim: 1, zoom: 0, land: 0, half: 1.2, top: 0, bottom: 0, tip: 0, down: 0, gap: 14 };
+/** Where the frame begins, in stage pixels. On desktop it leaves a gap of 24 under the navbar. */
+export const FRAME = { desktop: 102, phone: DOOR.TOP };
+
+/** The door at this moment, worked out from the opening and the scroll. frame: one of FRAME, set by the page that is shown. */
+export const door = { frame: FRAME.desktop, open: 0, shrink: 0, seen: 1, dim: 1, zoom: 0, land: 0, half: 1.2, top: 0, bottom: 0, tip: 0, down: 0, gap: 14 };
 
 export function setDoor() {
   const { load, intro, cube: c } = S,
@@ -22,7 +25,7 @@ export function setDoor() {
   D.half = 1.2 + (DOOR.HALF - 1.2) * D.open;
   D.tip = DOOR.SILL * load;
   D.down = DROP * D.shrink;
-  D.top = DOOR.TOP * smooth((intro - 0.27) / 0.21) * (1 - D.shrink) + BOX.top * D.shrink;
+  D.top = D.frame * smooth((intro - 0.27) / 0.21) * (1 - D.shrink) + BOX.top * D.shrink;
   D.bottom = load < 1 ? D.tip : DOOR.SILL * (1 - D.shrink) + BOX.bottom * D.shrink;
   D.gap = DOOR.SHUT + (DOOR.HALF + 24 - DOOR.SHUT) * D.open;
 }

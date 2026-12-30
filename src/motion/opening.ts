@@ -50,6 +50,10 @@ export function createOpening(root: HTMLElement, count: { move: HTMLElement; tex
     tl.fromTo(beam.firstElementChild, { top: '-6%' }, { top: '94%', duration: d, ease: smooth }, at);
     tl.fromTo(beam.firstElementChild, { opacity: 0 }, { opacity: 0.55, duration: d / 2, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at);
   });
+  // the lines across the hero run out from the middle
+  root.querySelectorAll('.hline').forEach((line, i) => {
+    tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.84 * k, ease: smooth }, (0.3 + 0.1 * i) * length);
+  });
   tl.progress(1e-6).progress(0);
 
   return {

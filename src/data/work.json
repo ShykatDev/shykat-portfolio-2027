@@ -34,8 +34,8 @@
       "text": "From the first estimate to the money receipt: clients, projects, work orders, vendors and payments.",
       "part": "Design and front end",
       "tools": ["React", "Ant Design", "TanStack Query", "Zustand"],
-      "device": "phone",
-      "screen": "/work/rundown-phone.webp",
+      "device": "laptop",
+      "screen": "/work/rundown.webp",
       "result": "",
       "live": "https://rundown.co.design",
       "story": ""

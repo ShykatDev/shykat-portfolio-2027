@@ -100,7 +100,7 @@ export function dataTexture(url: string, ready?: () => void) {
 }
 
 /** The title font, for words drawn on a canvas. The same weight as .display in globals.css. */
-export const titleFont = (size: number) => `600 ${size}px "Lexend", sans-serif`;
+export const titleFont = (size: number) => `200 ${size}px "Lexend", sans-serif`;
 
 /** Runs fn when the title font is there, so words are drawn in the right letters. */
 export const withTitleFont = (fn: () => void) =>
