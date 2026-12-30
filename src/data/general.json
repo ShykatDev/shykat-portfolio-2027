@@ -1,0 +1,29 @@
+{
+  "url": "https://shykat-r.vercel.app",
+  "name": ["Shykat", "Raha"],
+  "title": "Shykat Raha, software engineer in Dhaka",
+  "description": "I build fast web apps in React, and run the servers behind them.",
+  "portrait": "/img/portrait.jpg",
+  "resume": "/Shykat_Raha.pdf",
+  "email": "shykat.raha29@gmail.com",
+  "city": "Dhaka",
+  "country": "BD",
+  "links": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/ShykatDev"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shykat-raha1"
+    },
+    {
+      "name": "HackerRank",
+      "url": "https://www.hackerrank.com/profile/shykat_dev"
+    },
+    {
+      "name": "LeetCode",
+      "url": "https://leetcode.com/u/ShykatD/"
+    }
+  ]
+}

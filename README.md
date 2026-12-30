@@ -8,16 +8,42 @@ Next.js, TypeScript, GSAP and Three.js. The design is "Main V4" from the canvas.
 
 ## Change the words, links and projects
 
-Everything the site says is in **`src/content/site.ts`**.
+The content is in **`src/data/`**, one JSON file for each section:
+
+| File | What it holds |
+| --- | --- |
+| `general.json` | Name, page title and description, site address, portrait, resume, email, links, city |
+| `navigation.json` | The menus, and the section names at the side |
+| `status.json` | Office hours, and the words of the small status |
+| `hero.json` | The two lines under the name, the buttons and the badge |
+| `about.json` | Role, years, approach, focus and the short skill list |
+| `process.json` | "How I work" and its steps |
+| `work.json` | The projects |
+| `experience.json` | The jobs, newest first; up to five fit on one screen |
+| `skills.json` | The facts, and the skill groups |
+| `footer.json` | The closing title, status, place, page links and copyright line |
 
 Before launch, fill in there:
 
-- `links`: GitHub, LinkedIn, HackerRank, LeetCode. An empty link can be seen but goes nowhere.
-- `resume`: put the PDF in `public/` and write its address, for example `/shykat-raha-resume.pdf`.
-- `email`: shown in the footer once it is set.
-- `url`: the address of the finished site, used for sharing and search.
-- `projects`: a real `screen` picture for Runway, Business suite and Runtime (they are made up now), and a `result` for each.
+- `general.json`, `links`: the `url` of GitHub, LinkedIn, HackerRank, LeetCode. An empty link can be seen but goes nowhere.
+- `general.json`, `resume`: put the PDF in `public/` and write its address, for example `/shykat-raha-resume.pdf`.
+- `general.json`, `email`: shown in the footer once it is set.
+- `general.json`, `url`: the address of the finished site, used for sharing and search.
+- `work.json`: a `result` for each project.
   `story` and `live` links appear only when they are set.
+
+Good to know while editing:
+
+- `device` in `work.json` is `laptop`, `laptop-mirrored` or `phone`. `screen` is a picture in `public/work`: 1600 x 1000 for a laptop, 264 x 572 or larger for a phone.
+- Tools and skills get their icon by name from `src/content/icons.ts`; a name that is not there shows its first two letters.
+- The dot beside the current job appears when its `to` is exactly `to now`.
+- `to` in a menu is one of the names on the left in `sections` of `navigation.json`: `home`, `about`, `process`, `work`, `experience`, `skills`, `contact`.
+- `{time}`, `{hour}` and `{day}` in `status.json` are filled in by the site.
+- The badge in `hero.json` leads to the link in `general.json` with the same name as its `site`.
+- Small headings and button words are under `labels` or `buttons` in the file of their section.
+- Lists of two lines (`title`, `name`, `fundamentals`) need both lines.
+
+`src/content/site.ts` loads these files for the rest of the site. A backend can later take their place there.
 
 ## Put it on Vercel
 

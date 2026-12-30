@@ -1,4 +1,4 @@
-import { site } from '@/content/site';
+import { site, type SectionId } from '@/content/site';
 import { lerp } from '@/lib/math';
 
 /**
@@ -61,14 +61,15 @@ export const skills = (y: number) => jobs(JOBS.LENGTH - 420 + y);
 export const CLOUD = { from: skills(SKILLS.LENGTH), length: 1700 };
 export const TOTAL = CLOUD.from + CLOUD.length;
 
+const names = site.nav.sections;
 /** The sections: where a link brings you, and from where its name is lit at the side. */
-export const SECTIONS = [
-  { id: 'home', name: 'Hello', to: 0, from: 0 },
-  { id: 'about', name: 'About', to: main(0.385), from: main(0.385) },
-  { id: 'process', name: 'How I work', to: main(0.7), from: main(0.7) },
-  { id: 'work', name: 'Work', to: work(WORK.FIRST + 10), from: work(WORK.FIRST + 10) },
-  { id: 'experience', name: 'Experience', to: jobs(JOBS.LAST + 330), from: jobs(900) },
-  { id: 'skills', name: 'Skills', to: skills(760), from: skills(760) },
-  { id: 'contact', name: 'Contact', to: TOTAL, from: TOTAL },
-] as const;
-export type SectionId = (typeof SECTIONS)[number]['id'];
+export const SECTIONS: { id: SectionId; name: string; to: number; from: number }[] = [
+  { id: 'home', name: names.home, to: 0, from: 0 },
+  { id: 'about', name: names.about, to: main(0.385), from: main(0.385) },
+  { id: 'process', name: names.process, to: main(0.7), from: main(0.7) },
+  { id: 'work', name: names.work, to: work(WORK.FIRST + 10), from: work(WORK.FIRST + 10) },
+  { id: 'experience', name: names.experience, to: jobs(JOBS.LAST + 330), from: jobs(900) },
+  { id: 'skills', name: names.skills, to: skills(760), from: skills(760) },
+  { id: 'contact', name: names.contact, to: TOTAL, from: TOTAL },
+];
+export type { SectionId };

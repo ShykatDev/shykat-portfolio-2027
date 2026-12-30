@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: '/',
     title: site.title,
     description: site.description,
-    siteName: 'Shykat Raha',
+    siteName: site.fullName,
     images: [{ url: '/img/share.jpg', width: 1200, height: 630, alt: site.title }],
   },
   twitter: { card: 'summary_large_image' },

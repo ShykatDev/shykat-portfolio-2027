@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "home": "Hello",
+    "about": "About",
+    "process": "How I work",
+    "work": "Work",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "top": [
+    {
+      "name": "About",
+      "to": "about"
+    },
+    {
+      "name": "Work",
+      "to": "work"
+    },
+    {
+      "name": "Contact",
+      "to": "contact"
+    }
+  ],
+  "menu": [
+    {
+      "name": "Home",
+      "to": "home"
+    },
+    {
+      "name": "About",
+      "to": "about"
+    },
+    {
+      "name": "Work",
+      "to": "work"
+    },
+    {
+      "name": "Experience",
+      "to": "experience"
+    },
+    {
+      "name": "Contact",
+      "to": "contact"
+    }
+  ],
+  "phoneMenu": [
+    {
+      "name": "About",
+      "to": "about"
+    },
+    {
+      "name": "How I work",
+      "to": "process"
+    },
+    {
+      "name": "Work",
+      "to": "work"
+    },
+    {
+      "name": "Experience",
+      "to": "experience"
+    },
+    {
+      "name": "Skills",
+      "to": "skills"
+    },
+    {
+      "name": "Contact",
+      "to": "contact"
+    }
+  ],
+  "resume": "Resume"
+}

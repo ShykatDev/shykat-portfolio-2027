@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section aria-label="Hello">
       <div className="name display">
-        <h1 aria-label={site.name.join(' ')}>
+        <h1 aria-label={site.fullName}>
           <Letters className="gl">{site.name[0]}</Letters>
         </h1>
         <div aria-hidden="true">
@@ -20,7 +20,7 @@ export function Hero() {
       <div className="hero-ui">
         <div className="sides">
           <p>
-            {site.hero.map((line, i) => (
+            {site.hero.lines.map((line, i) => (
               <span key={line} className="up" data-at={0.6 + i * 0.035}>
                 {line}
               </span>
@@ -28,36 +28,29 @@ export function Hero() {
           </p>
           <div>
             <a {...link('work')} className="hero-cta solid up" data-at="0.615">
-              See my work
+              {site.hero.buttons.work}
             </a>
             <a {...link('contact')} className="hero-cta up" data-at="0.65">
-              Get in touch
+              {site.hero.buttons.contact}
               <Arrow size={12} />
             </a>
           </div>
         </div>
         <div className="hero-links">
-          {(
-            [
-              ['GitHub', site.links.github],
-              ['LinkedIn', site.links.linkedin],
-              ['HackerRank', site.links.hackerrank],
-              ['LeetCode', site.links.leetcode],
-            ] as const
-          ).map(([name, href], i) => (
-            <Out key={name} href={href} className="up" data-at={0.68 + i * 0.02}>
+          {site.links.map(({ name, url }, i) => (
+            <Out key={name} href={url} className="up" data-at={0.68 + i * 0.02}>
               {name}
             </Out>
           ))}
         </div>
-        <Out href={site.links.hackerrank} className="hero-badge up" data-at="0.72">
-          <b>React</b>
+        <Out href={site.badgeUrl} className="hero-badge up" data-at="0.72">
+          <b>{site.hero.badge.skill}</b>
           <Stars />
-          <span>HackerRank</span>
+          <span>{site.hero.badge.site}</span>
         </Out>
       </div>
       <div className="hint" aria-hidden="true">
-        <span>Scroll</span>
+        <span>{site.hero.scroll}</span>
         <i />
       </div>
     </section>
@@ -69,7 +62,7 @@ export function About() {
   return (
     <section aria-label="About" className="about">
       <div className="photo">
-        <img src={site.portrait} alt="Portrait of Shykat Raha" />
+        <img src={site.portrait} alt={`Portrait of ${site.fullName}`} />
       </div>
       <i aria-hidden="true" className="photo-frame" />
       <div aria-hidden="true" className="photo-shade" />
@@ -79,28 +72,28 @@ export function About() {
         <i className="rule rule-2" aria-hidden="true" />
         <div className="card-col">
           <div className="in" data-in="0.30">
-            <span className="label">(01) Role</span>
+            <span className="label">{a.labels.role}</span>
             <strong>{a.role}</strong>
             <span className="soft">{a.place}</span>
           </div>
           <div className="in years" data-in="0.42">
             <b>{a.years}</b>
-            <span className="soft">years building</span>
+            <span className="soft">{a.labels.years}</span>
           </div>
         </div>
         <div className="card-col">
           <div className="in" data-in="0.36">
-            <span className="label">(02) Approach</span>
+            <span className="label">{a.labels.approach}</span>
             <p>{a.approach}</p>
           </div>
           <div className="in" data-in="0.48">
-            <span className="label">Focus</span>
+            <span className="label">{a.labels.focus}</span>
             <span className="bright">{a.focus}</span>
           </div>
         </div>
         <div className="card-col">
           <span className="label in" data-in="0.42">
-            (03) Skills
+            {a.labels.skills}
           </span>
           <ul>
             {a.skills.map((s, i) => (
@@ -119,7 +112,7 @@ export function About() {
 export function Process() {
   const words = [{ name: site.process.title, text: site.process.text }, ...site.process.steps];
   return (
-    <section aria-label="How I work" className="process">
+    <section aria-label={site.process.title} className="process">
       <canvas className="bars" aria-hidden="true" />
       {words.map((w, i) => (
         <div className="hw" key={w.name}>
@@ -195,11 +188,11 @@ export function Work() {
           {site.projects.map((p) => (
             <div className="wk-dt" key={p.name}>
               <dl>
-                <dt>What it is</dt>
+                <dt>{site.workLabels.kind}</dt>
                 <dd>{p.kind}</dd>
-                <dt>My part</dt>
+                <dt>{site.workLabels.part}</dt>
                 <dd>{p.part}</dd>
-                <dt>Built with</dt>
+                <dt>{site.workLabels.tools}</dt>
               </dl>
               <ul className="tools">
                 {p.tools.map((t) => (
@@ -213,13 +206,13 @@ export function Work() {
                 <nav aria-label={`${p.name} links`}>
                   {p.story && (
                     <Out href={p.story}>
-                      Read story
+                      {site.workLabels.story}
                       <i className="long-arrow" aria-hidden="true" />
                     </Out>
                   )}
                   {p.live && (
                     <Out href={p.live} className="live">
-                      Live site
+                      {site.workLabels.live}
                       <Arrow />
                     </Out>
                   )}
@@ -280,7 +273,8 @@ const Skill = ({ name, now }: { name: string; now: boolean }) => (
 );
 
 export function Skills() {
-  const f = site.facts;
+  const f = site.facts,
+    labels = site.skillLabels;
   return (
     <section aria-label="Skills" className="skills">
       <h2 className="title">
@@ -297,7 +291,7 @@ export function Skills() {
             <div className="panel-in">
               <div>
                 <h3 className="label">
-                  <b>(01)</b> Fundamentals
+                  <b>(01)</b> {labels.fundamentals}
                 </h3>
                 <p className="with-icon">
                   <span className="chip-i" aria-hidden="true">
@@ -323,11 +317,11 @@ export function Skills() {
           <p className="legend" style={{ top: SKILLS.LEGEND }}>
             <span>
               <i className="on" />
-              Using now
+              {labels.now}
             </span>
             <span>
               <i />
-              Used before
+              {labels.before}
             </span>
           </p>
           {site.skills.map((g, i) => (
@@ -340,7 +334,7 @@ export function Skills() {
                   </h3>
                   {g.usedIn.length > 0 && (
                     <div className="used">
-                      <span>Used in</span>
+                      <span>{labels.usedIn}</span>
                       {g.usedIn.map((u) => (
                         <span key={u}>{u}</span>
                       ))}
@@ -366,12 +360,6 @@ export function Skills() {
 
 export function Footer({ time }: { time: string }) {
   const f = site.footer;
-  const ways = [
-    ['GitHub', site.links.github],
-    ['LinkedIn', site.links.linkedin],
-    ['HackerRank', site.links.hackerrank],
-    ['LeetCode', site.links.leetcode],
-  ];
   return (
     <footer aria-label="Contact" className="foot">
       <div className="fp">
@@ -390,54 +378,47 @@ export function Footer({ time }: { time: string }) {
             </p>
           </div>
           <nav className="fp-c" aria-label="Footer">
-            <span>Page</span>
-            {(
-              [
-                ['Work', 'work'],
-                ['How I work', 'process'],
-                ['Experience', 'experience'],
-                ['Skills', 'skills'],
-              ] as const
-            ).map(([name, id]) => (
+            <span>{f.labels.pages}</span>
+            {f.pages.map(({ name, to: id }) => (
               <a key={id} className="fx-r" {...link(id)}>
                 {name}
               </a>
             ))}
           </nav>
           <nav className="fp-c" aria-label="Elsewhere">
-            <span>Elsewhere</span>
-            {ways.map(([name, href]) => (
-              <Out key={name} className="fx-r" href={href}>
+            <span>{f.labels.links}</span>
+            {site.links.map(({ name, url }) => (
+              <Out key={name} className="fx-r" href={url}>
                 {name}
                 <Arrow />
               </Out>
             ))}
           </nav>
           <div className="fp-c">
-            <span>Say hello</span>
+            <span>{f.labels.contact}</span>
             {site.email && (
               <Out className="fx-r mail" href={`mailto:${site.email}`}>
                 {site.email}
               </Out>
             )}
             <Out className="fx-r" href={site.resume}>
-              My resume
+              {f.labels.resume}
               <Arrow />
             </Out>
             <p className="fp-w">
               {f.place}
               <br />
-              {time}, GMT+6
+              {time}, {f.timezone}
             </p>
           </div>
         </div>
       </div>
       <i aria-hidden="true" className="fp-g" />
       <div className="fx-b">
-        <span>© 2027 Shykat Raha</span>
+        <span>{f.copyright}</span>
         <span>{f.made}</span>
         <button type="button" onClick={() => goTo('home')}>
-          Back to top
+          {f.labels.top}
           <Arrow to="up" size={12} />
         </button>
       </div>

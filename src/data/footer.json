@@ -1,0 +1,33 @@
+{
+  "title": ["Let's build something", "worth using"],
+  "status": "Open to remote work",
+  "place": "Dhaka, Bangladesh",
+  "made": "Designed and built by me, in Dhaka",
+  "timezone": "GMT+6",
+  "copyright": "© 2027 Shykat Raha",
+  "labels": {
+    "pages": "Page",
+    "links": "Elsewhere",
+    "contact": "Say hello",
+    "resume": "My resume",
+    "top": "Back to top"
+  },
+  "pages": [
+    {
+      "name": "Work",
+      "to": "work"
+    },
+    {
+      "name": "How I work",
+      "to": "process"
+    },
+    {
+      "name": "Experience",
+      "to": "experience"
+    },
+    {
+      "name": "Skills",
+      "to": "skills"
+    }
+  ]
+}

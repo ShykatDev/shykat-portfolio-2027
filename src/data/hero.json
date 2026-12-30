@@ -1,0 +1,12 @@
+{
+  "lines": ["I build fast web apps in React, and run", "the servers behind them."],
+  "buttons": {
+    "work": "See my work",
+    "contact": "Get in touch"
+  },
+  "scroll": "Scroll",
+  "badge": {
+    "skill": "React",
+    "site": "HackerRank"
+  }
+}

@@ -5,12 +5,12 @@ export default function Page() {
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: site.name.join(' '),
+    name: site.fullName,
     jobTitle: site.about.role,
     url: site.url,
     worksFor: { '@type': 'Organization', name: site.jobs[0].company },
-    address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-    sameAs: Object.values(site.links).filter(Boolean),
+    address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
+    sameAs: site.links.map((l) => l.url).filter(Boolean),
   };
   return (
     <>

@@ -13,15 +13,6 @@ import { setDoor } from '@/motion/door';
 import { measure, S } from '@/motion/state';
 import './phone.css';
 
-const MENU = [
-  ['About', 'about'],
-  ['How I work', 'process'],
-  ['Work', 'work'],
-  ['Experience', 'experience'],
-  ['Skills', 'skills'],
-  ['Contact', 'contact'],
-];
-
 const Title = ({ lines }: { lines: string[] }) => (
   <h2 className="ph-title rise">
     {lines[0]}
@@ -128,8 +119,8 @@ export default function Phone({ live }: { live: boolean }) {
     <div ref={root} className="phone" id="top">
       <canvas className="ph-sky" aria-hidden="true" />
       <header className="ph-head">
-        <a href="#top" className="ph-logo glass" aria-label="Shykat Raha, home">
-          <span aria-hidden="true">S</span>
+        <a href="#top" className="ph-logo glass" aria-label={`${site.fullName}, home`}>
+          <span aria-hidden="true">{site.name[0][0]}</span>
           <i aria-hidden="true" />
         </a>
         <button
@@ -146,13 +137,13 @@ export default function Phone({ live }: { live: boolean }) {
         </button>
       </header>
       <nav id="ph-menu" className="ph-menu" data-open={open} aria-label="Menu" inert={!open}>
-        {MENU.map(([name, id]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+        {site.nav.phoneMenu.map(({ name, to: id }) => (
+          <a key={id} href={id === 'home' ? '#top' : `#${id}`} onClick={() => setOpen(false)}>
             {name}
           </a>
         ))}
         <p>
-          <span>Dhaka</span>
+          <span>{site.city}</span>
           <span suppressHydrationWarning>{status?.time}</span>
         </p>
       </nav>
@@ -164,13 +155,13 @@ export default function Phone({ live }: { live: boolean }) {
             {site.name[1]}
           </h1>
           <div className="fade">
-            <p className="in">{site.hero.join(' ')}</p>
+            <p className="in">{site.hero.lines.join(' ')}</p>
             <div className="ph-cta in">
               <a href="#work" className="hero-cta solid">
-                See my work
+                {site.hero.buttons.work}
               </a>
               <a href="#contact" className="hero-cta">
-                Get in touch
+                {site.hero.buttons.contact}
                 <Arrow size={12} />
               </a>
             </div>
@@ -179,28 +170,28 @@ export default function Phone({ live }: { live: boolean }) {
 
         <section className="ph-about" id="about" aria-label="About">
           <div className="ph-photo rise">
-            <img src={site.portrait} alt="Portrait of Shykat Raha" width={1160} height={1513} loading="lazy" />
+            <img src={site.portrait} alt={`Portrait of ${site.fullName}`} width={1160} height={1513} loading="lazy" />
           </div>
           <div className="ph-card rise">
             <div className="glass-sheet" aria-hidden="true" />
             <div className="ph-two">
               <div>
-                <span className="label">(01) Role</span>
+                <span className="label">{a.labels.role}</span>
                 <strong>{a.role}</strong>
                 <span className="soft">{a.place}</span>
               </div>
               <div className="ph-years">
                 <b>{a.years}</b>
-                <span className="soft">years building</span>
+                <span className="soft">{a.labels.years}</span>
               </div>
             </div>
             <div>
-              <span className="label">(02) Approach</span>
+              <span className="label">{a.labels.approach}</span>
               <p>{a.approach}</p>
               <span className="soft">{a.focus}</span>
             </div>
             <div>
-              <span className="label">(03) Skills</span>
+              <span className="label">{a.labels.skills}</span>
               <ul>
                 {a.skills.map((s, i) => (
                   <li key={s}>
@@ -213,7 +204,7 @@ export default function Phone({ live }: { live: boolean }) {
           </div>
         </section>
 
-        <section className="ph-process" id="process" aria-label="How I work">
+        <section className="ph-process" id="process" aria-label={site.process.title}>
           <Title lines={[site.process.title, site.process.text]} />
           <ol>
             {site.process.steps.map((s, i) => (
@@ -253,15 +244,15 @@ export default function Phone({ live }: { live: boolean }) {
                 {p.result && <p className="bright">{p.result}</p>}
                 <dl>
                   <div>
-                    <dt>What it is</dt>
+                    <dt>{site.workLabels.kind}</dt>
                     <dd>{p.kind}</dd>
                   </div>
                   <div>
-                    <dt>My part</dt>
+                    <dt>{site.workLabels.part}</dt>
                     <dd>{p.part}</dd>
                   </div>
                 </dl>
-                <ul className="ph-tools" aria-label="Built with">
+                <ul className="ph-tools" aria-label={site.workLabels.tools}>
                   {p.tools.map((x) => (
                     <li key={x}>
                       <Icon name={x} size={18} />
@@ -273,13 +264,13 @@ export default function Phone({ live }: { live: boolean }) {
                   <p className="ph-links">
                     {p.story && (
                       <Out href={p.story}>
-                        Read story
+                        {site.workLabels.story}
                         <Arrow />
                       </Out>
                     )}
                     {p.live && (
                       <Out href={p.live}>
-                        Live site
+                        {site.workLabels.live}
                         <Arrow />
                       </Out>
                     )}
@@ -361,16 +352,8 @@ export default function Phone({ live }: { live: boolean }) {
                 {site.email}
               </Out>
             )}
-            {(
-              [
-                ['GitHub', site.links.github],
-                ['LinkedIn', site.links.linkedin],
-                ['HackerRank', site.links.hackerrank],
-                ['LeetCode', site.links.leetcode],
-                ['My resume', site.resume],
-              ] as const
-            ).map(([name, href]) => (
-              <Out key={name} href={href}>
+            {[...site.links, { name: f.labels.resume, url: site.resume }].map(({ name, url }) => (
+              <Out key={name} href={url}>
                 <span>
                   {name}
                 </span>
@@ -380,21 +363,21 @@ export default function Phone({ live }: { live: boolean }) {
           </div>
           <p className="soft">
             {f.place}
-            {status && `, ${status.time} GMT+6`}
+            {status && `, ${status.time} ${f.timezone}`}
             <br />
             {status && `${status.name}. ${status.left}`}
           </p>
         </div>
         <p className="ph-name display rise" aria-hidden="true">
-          {site.name.join(' ')}
+          {site.fullName}
         </p>
         <div className="ph-badge">
-          <span>React</span>
+          <span>{site.hero.badge.skill}</span>
           <Stars />
-          <span className="faint">HackerRank</span>
+          <span className="faint">{site.hero.badge.site}</span>
         </div>
         <p className="ph-small faint">
-          © 2027 {site.name.join(' ')}
+          {f.copyright}
           <br />
           {f.made}
         </p>

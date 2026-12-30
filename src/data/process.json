@@ -1,0 +1,26 @@
+{
+  "title": "How I work",
+  "text": "From problem to production.",
+  "steps": [
+    {
+      "name": "Understand",
+      "text": "Start with the problem, the people and the constraints before writing any code."
+    },
+    {
+      "name": "Plan",
+      "text": "Break it into small, testable pieces and pick the simplest stack that fits."
+    },
+    {
+      "name": "Build",
+      "text": "Clean React and Node, with performance measured, not guessed."
+    },
+    {
+      "name": "Ship",
+      "text": "Automated CI/CD, monitoring and safe rollbacks, so releases stay calm."
+    },
+    {
+      "name": "The result",
+      "text": "Fast, reliable software that people actually use."
+    }
+  ]
+}

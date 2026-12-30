@@ -1,0 +1,51 @@
+{
+  "title": ["Things I've built,", "and what they changed"],
+  "projects": [
+    {
+      "name": "Flow",
+      "kind": "Money Tracking Web App",
+      "line": "Your money, at a glance",
+      "text": "Income, spending and goals in one calm app. Sign in with Google, and the phone and the laptop stay in sync.",
+      "part": "Design and build",
+      "tools": ["Next.js", "Tailwind CSS", "TanStack Query"],
+      "device": "phone",
+      "screen": "/work/flow.webp",
+      "result": "",
+      "live": "https://pulse-expense.vercel.app/",
+      "story": ""
+    },
+    {
+      "name": "FCI",
+      "kind": "Corporate Website",
+      "line": "A garment maker, presented like a fashion house",
+      "text": "The website of Fashion Club International: what they make, their collections and their sustainability figures, told through motion.",
+      "part": "Front-end build",
+      "tools": ["Nuxt", "GSAP", "Vue"],
+      "device": "laptop-mirrored",
+      "screen": "/work/fci.webp",
+      "result": "",
+      "live": "https://fcigroup.com",
+      "story": ""
+    },
+    {
+      "name": "Rundown",
+      "kind": "Finance dashboard",
+      "line": "Every quote and invoice, in one place",
+      "text": "From the first estimate to the money receipt: clients, projects, work orders, vendors and payments.",
+      "part": "Design and front end",
+      "tools": ["React", "Ant Design", "TanStack Query", "Zustand"],
+      "device": "phone",
+      "screen": "/work/rundown-phone.webp",
+      "result": "",
+      "live": "https://rundown.co.design",
+      "story": ""
+    }
+  ],
+  "labels": {
+    "kind": "What it is",
+    "part": "My part",
+    "tools": "Built with",
+    "story": "Read story",
+    "live": "Live site"
+  }
+}

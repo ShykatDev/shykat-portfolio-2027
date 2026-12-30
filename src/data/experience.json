@@ -1,0 +1,29 @@
+{
+  "title": ["Where I've worked,", "and what I learned"],
+  "jobs": [
+    {
+      "from": "Nov 2025",
+      "to": "to now",
+      "role": "Software Engineer",
+      "company": "COdesign",
+      "text": "I build the studio's internal tools, and look after the servers and releases behind them.",
+      "tools": "Next.js, TypeScript, React, Vue.js, Nuxt.js, Tailwind CSS, GitLab, Figma, GSAP, Python, Django, Wagtail CMS, NestJs"
+    },
+    {
+      "from": "Jun 2025",
+      "to": "to Oct 2025",
+      "role": "Jr. Software Engineer",
+      "company": "BD Fare Bangladesh Limited",
+      "text": "Built a SaaS platform from scratch and connected it to an existing airline ticketing system.",
+      "tools": "Next.js, TypeScript, React, Tailwind CSS, Git"
+    },
+    {
+      "from": "Mar 2024",
+      "to": "to May 2025",
+      "role": "Jr. Frontend Developer",
+      "company": "Repliq LTD.",
+      "text": "Built responsive, interactive interfaces in React and Next.js, with performance in mind.",
+      "tools": "React, Next.js, JavaScript, Git, Tailwind"
+    }
+  ]
+}

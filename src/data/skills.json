@@ -1,0 +1,52 @@
+{
+  "title": ["What I work with,", "and how deep it goes"],
+  "facts": {
+    "fundamentals": ["DSA in C++,", "practised every day."],
+    "badge": {
+      "value": "5 ★",
+      "text": "React badge on HackerRank"
+    },
+    "years": {
+      "value": "2+",
+      "text": "years building for real teams"
+    }
+  },
+  "groups": [
+    {
+      "name": "Frontend",
+      "usedIn": ["Flow", "FCI", "Rundown"],
+      "now": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue", "Next.js", "Nuxt", "GSAP", "Tailwind CSS"],
+      "before": ["Framer Motion", "Redux", "Sass", "Formik", "TanStack Query"]
+    },
+    {
+      "name": "Backend",
+      "usedIn": ["Beauty Clincology"],
+      "now": [],
+      "before": ["Node.js", "Express"]
+    },
+    {
+      "name": "Database",
+      "usedIn": ["Beauty Clincology"],
+      "now": [],
+      "before": ["MongoDB", "PostgreSQL"]
+    },
+    {
+      "name": "Programming",
+      "usedIn": [],
+      "now": ["C++", "JavaScript", "TypeScript"],
+      "before": ["Python", "SQL"]
+    },
+    {
+      "name": "Creative",
+      "usedIn": [],
+      "now": ["Figma"],
+      "before": ["Illustrator", "Photoshop", "Unreal Engine"]
+    }
+  ],
+  "labels": {
+    "fundamentals": "Fundamentals",
+    "now": "Using now",
+    "before": "Used before",
+    "usedIn": "Used in"
+  }
+}

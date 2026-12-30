@@ -1,0 +1,15 @@
+{
+  "role": "Software Engineer",
+  "place": "@ COdesign, Dhaka",
+  "years": "2+",
+  "approach": "I build the company's internal products in React, and look after the DevOps that ships them.",
+  "focus": "Frontend · DevOps",
+  "skills": ["React", "MERN stack", "Performance", "DevOps · GitLab · VPS", "DSA in C++"],
+  "labels": {
+    "role": "(01) Role",
+    "years": "years building",
+    "approach": "(02) Approach",
+    "focus": "Focus",
+    "skills": "(03) Skills"
+  }
+}

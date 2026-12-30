@@ -1,0 +1,18 @@
+{
+  "office": {
+    "from": 9,
+    "to": 18,
+    "daysOff": ["Fri", "Sat"]
+  },
+  "names": {
+    "office": "At the office",
+    "sleep": "Asleep",
+    "relax": "Relaxing"
+  },
+  "left": "{time} left",
+  "back": {
+    "today": "Back at {hour}",
+    "tomorrow": "Back tomorrow, {hour}",
+    "later": "Back on {day}, {hour}"
+  }
+}

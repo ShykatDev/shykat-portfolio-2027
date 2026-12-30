@@ -624,7 +624,6 @@ const SETS: Record<Mode, string[]> = {
   relax: ['phones', 'pad', 'cup'],
   sleep: ['pool', 'moon', 'sheep'],
 };
-const OF: Record<string, Mode> = { 'At the office': 'office', Working: 'office', Learning: 'learn', Relaxing: 'relax', Asleep: 'sleep' };
 const N = 1000,
   W = 200,
   H = 142,
@@ -669,8 +668,7 @@ export const nextScene = () => {
 export const resetBuddy = () => {
   st = null;
 };
-export const paintBuddy = (ctx: CanvasRenderingContext2D, name: string, t: number, dt: number, still: boolean, born = 1) => {
-  const mode = OF[name] || 'relax';
+export const paintBuddy = (ctx: CanvasRenderingContext2D, mode: Mode, t: number, dt: number, still: boolean, born = 1) => {
   if (!G) G = grains(N, 5);
   if (!st) st = { mode, n: 0, f: 0, k: 0 };
   if (st.mode !== mode) {

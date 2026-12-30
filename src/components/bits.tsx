@@ -41,7 +41,7 @@ export const Arrow = ({ to = 'out', size = 11 }: { to?: keyof typeof PATHS; size
   </svg>
 );
 
-/** A link to another site. While its address is empty in content/site.ts it can be seen, but goes nowhere. */
+/** A link to another site. While its address is empty in data/general.json it can be seen, but goes nowhere. */
 export function Out({ href, ...rest }: ComponentProps<'a'>) {
   const own = href?.startsWith('/') || href?.startsWith('mailto:');
   return href ? (

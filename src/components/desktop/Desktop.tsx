@@ -45,8 +45,8 @@ export default function Desktop() {
   const [far, setFar] = useState(0);
   const [side, setSide] = useState(false);
   const [status, setStatus] = useState<Status>(statusNow);
-  const mode = useRef(status.name);
-  mode.current = status.name;
+  const mode = useRef(status.mode);
+  mode.current = status.mode;
 
   useEffect(() => {
     const id = setInterval(() => setStatus(statusNow()), 20000);
@@ -245,7 +245,7 @@ export default function Desktop() {
             width={400}
             height={284}
             role="img"
-            aria-label={`A drop of dust that becomes ${BUDDY_SAYS[status.name]}`}
+            aria-label={`A drop of dust that becomes ${BUDDY_SAYS[status.mode]}`}
             onClick={nextScene}
           />
           {status.working && (

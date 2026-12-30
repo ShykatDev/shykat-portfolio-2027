@@ -1,15 +1,6 @@
 import { Arrow, Out } from '@/components/bits';
 import { site } from '@/content/site';
 import { goTo, link } from '@/motion/go';
-import type { SectionId } from '@/motion/map';
-
-const MENU: [string, SectionId][] = [
-  ['Home', 'home'],
-  ['About', 'about'],
-  ['Work', 'work'],
-  ['Experience', 'experience'],
-  ['Contact', 'contact'],
-];
 
 export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: boolean) => void; time: string }) {
   return (
@@ -17,7 +8,7 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
       <div className="menu-shade" aria-hidden="true" onClick={() => setOpen(false)} />
       <div className="menu-panel" data-over>
         <nav id="site-menu" aria-label="Menu" inert={!open}>
-          {MENU.map(([name, id]) => (
+          {site.nav.menu.map(({ name, to: id }) => (
             <button
               key={id}
               type="button"
@@ -34,25 +25,19 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
             </button>
           ))}
           <p className="menu-time">
-            <span>Dhaka</span>
+            <span>{site.city}</span>
             <span>{time}</span>
           </p>
         </nav>
       </div>
       <header>
-        <a {...link('home')} aria-label="Shykat Raha, home" className="logo-mark glass up" data-at="0.30">
-          <span aria-hidden="true">S</span>
+        <a {...link('home')} aria-label={`${site.fullName}, home`} className="logo-mark glass up" data-at="0.30">
+          <span aria-hidden="true">{site.name[0][0]}</span>
           <i aria-hidden="true" />
         </a>
         <nav className="top-links" aria-label="Main">
-          {(
-            [
-              ['About', 'about', '0.33'],
-              ['Work', 'work', '0.355'],
-              ['Contact', 'contact', '0.38'],
-            ] as const
-          ).map(([name, id, at]) => (
-            <a key={id} {...link(id)} className="up" data-at={at}>
+          {site.nav.top.map(({ name, to: id }, i) => (
+            <a key={id} {...link(id)} className="up" data-at={0.33 + i * 0.025}>
               <span className="nk">{name}</span>
             </a>
           ))}
@@ -80,7 +65,7 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
           <span className="nv nv2" aria-hidden="true" />
         </button>
         <Out href={site.resume} className="resume-btn glass up" data-at="0.42">
-          Resume
+          {site.nav.resume}
           <Arrow size={10} />
         </Out>
       </header>
