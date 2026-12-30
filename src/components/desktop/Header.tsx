@@ -62,9 +62,11 @@ export function Header({ open, setOpen, time }: { open: boolean; setOpen: (v: bo
             </span>
           ))}
         </button>
-        <Out href={site.resume} className="resume-btn glass up" data-at="0.42">
-          {site.nav.resume}
-          <Arrow size={10} />
+        <Out href={site.resume} className="resume-btn hero-cta up" data-at="0.42">
+          <span>{site.nav.resume}</span>
+          <i>
+            <Arrow size={11} />
+          </i>
         </Out>
       </header>
     </>

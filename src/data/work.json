@@ -2,45 +2,6 @@
   "title": ["Things I've built,", "and what they changed"],
   "projects": [
     {
-      "name": "Flow",
-      "kind": "Money Tracking Web App",
-      "line": "Your money, at a glance",
-      "text": "Income, spending and goals in one calm app. Sign in with Google, and the phone and the laptop stay in sync.",
-      "part": "Design and build",
-      "tools": ["Next.js", "Tailwind CSS", "TanStack Query"],
-      "device": "phone",
-      "screen": "/work/flow.webp",
-      "result": "",
-      "live": "https://pulse-expense.vercel.app/",
-      "story": ""
-    },
-    {
-      "name": "FCI",
-      "kind": "Corporate Website",
-      "line": "A garment maker, presented like a fashion house",
-      "text": "The website of Fashion Club International: what they make, their collections and their sustainability figures, told through motion.",
-      "part": "Front-end build",
-      "tools": ["Nuxt", "GSAP", "Vue"],
-      "device": "laptop-mirrored",
-      "screen": "/work/fci.webp",
-      "result": "",
-      "live": "https://fcigroup.com",
-      "story": ""
-    },
-    {
-      "name": "Rundown",
-      "kind": "Finance dashboard",
-      "line": "Every quote and invoice, in one place",
-      "text": "From the first estimate to the money receipt: clients, projects, work orders, vendors and payments.",
-      "part": "Design and front end",
-      "tools": ["React", "Ant Design", "TanStack Query", "Zustand"],
-      "device": "laptop",
-      "screen": "/work/rundown.webp",
-      "result": "",
-      "live": "https://rundown.co.design",
-      "story": ""
-    },
-    {
       "name": "COpresentation",
       "kind": "Pitch deck platform",
       "line": "From a client's website to a finished pitch",
@@ -52,6 +13,45 @@
       "result": "",
       "live": "https://presentations.co.design",
       "story": "COdesign's project managers built their client pitches in Canva. COpresentation replaces it with a system of our own: give it a client's website and it researches them, then writes a first draft in a house template. The team edits every element on the canvas, adds past work and references from shared libraries, and sends one link that shows which slides the client spent time on. Decks made elsewhere can be imported from HTML or PDF, and Claude can connect directly to build and change decks."
+    },
+    {
+      "name": "Flow",
+      "kind": "Money Tracking Web App",
+      "line": "Your money, at a glance",
+      "text": "Income, spending, bills and savings goals in one calm app. Sign in with Google and your phone and laptop stay in sync, or skip sign-in and keep everything on the device.",
+      "part": "Design and build",
+      "tools": ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Neon Postgres", "Drizzle ORM", "Better Auth"],
+      "device": "phone",
+      "screen": "/work/flow.webp",
+      "result": "A live app that installs to the home screen, works offline and syncs across devices.",
+      "live": "https://pulse-expense.vercel.app/",
+      "story": "Flow opens on the number that matters most: what you have saved this month. Adding an expense takes an amount and a category, typed on the phone's own number keyboard. Rent, salary and subscriptions are set up once, then wait for a tap to confirm, so nothing is recorded without you. Each savings goal shows the date you could reach it at your current pace, and \"Can I afford it?\" shows what a purchase would do to your savings, goals and budget before you buy."
+    },
+    {
+      "name": "FCI",
+      "kind": "Corporate Website",
+      "line": "A garment maker, presented like a fashion house",
+      "text": "The website of Fashion Club International: what they make, their collections and their sustainability figures, told through motion.",
+      "part": "Front-end build",
+      "tools": ["Nuxt", "GSAP", "Vue", "Locomotive Scroll", "Sass"],
+      "device": "laptop-mirrored",
+      "screen": "/work/fci.webp",
+      "result": "Live, with ten page templates that take their content from the CMS.",
+      "live": "https://fcigroup.com",
+      "story": "FCI makes clothes for global fashion brands, so the site had to feel closer to a collection than a company brochure. I built the front end in Nuxt, with GSAP and smooth scrolling setting the pace. On the homepage, a small circle opens into a full-screen image as you scroll, and the three areas of their work slide in over it. The content comes from Wagtail, so each template had to work with whatever the CMS sends. The motion also had to know when to stop: for visitors who ask their device for less of it, the pinned scenes and parallax are switched off and the content is simply there."
+    },
+    {
+      "name": "Rundown",
+      "kind": "Finance dashboard",
+      "line": "Every quote and invoice, in one place",
+      "text": "From the first estimate to the money receipt: clients, projects, work orders, vendors and payments.",
+      "part": "Design and front end",
+      "tools": ["React", "TypeScript", "Ant Design", "TanStack Query"],
+      "device": "laptop",
+      "screen": "/work/rundown.webp",
+      "result": "Sales, purchasing, expenses and the ledger in one app, now at version 2.3.",
+      "live": "https://rundown.co.design",
+      "story": "Rundown follows a job from both sides. On the sales side, a quotation leads to a work order, a payment schedule, invoices and payments. On the buying side, a request for quotes leads to a purchase order, a bill and a payment out. Expenses, credit notes, refunds and the ledger sit alongside, in taka and US dollars. I designed the screens and built the front end, with shared tables, forms and filters so each module works the same way, and permissions that control what each person can see. The first commit was in July 2026, and version 2.3 came out that December."
     }
   ],
   "labels": {

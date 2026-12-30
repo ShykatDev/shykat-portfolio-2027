@@ -128,7 +128,9 @@ export function createCursor(root: HTMLElement, el: HTMLElement, cv: HTMLCanvasE
     s.height = `${h.toFixed(2)}px`;
     s.borderRadius = `${Math.min(b.r, h / 2).toFixed(2)}px`;
     s.transform = `translate(${(x - w / 2).toFixed(2)}px,${(y - h / 2).toFixed(2)}px) rotate(${an.toFixed(3)}rad) scale(${press.toFixed(3)})`;
-    s.backgroundColor = `rgba(255,255,255,${(0.085 + 0.915 * solid).toFixed(3)})`;
+    // it inverts what is under it: a button that fills itself keeps its clean colours
+    const tint = H?.el.matches('.hero-cta') ? 0 : 0.085;
+    s.backgroundColor = `rgba(255,255,255,${(tint + (1 - tint) * solid).toFixed(3)})`;
     s.boxShadow = `inset 0 0 0 1px rgba(255,255,255,${(0.42 * b.k).toFixed(3)}),0 0 ${(14 - 8 * b.k).toFixed(1)}px rgba(255,255,255,${(0.28 * (1 - b.k)).toFixed(3)})`;
     s.opacity = o.seen.toFixed(3);
   }

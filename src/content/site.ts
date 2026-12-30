@@ -33,8 +33,9 @@ export type Project = {
   screen: string;
   /** one sentence on what changed because of it; empty: not shown */
   result: string;
-  /** addresses; empty: not shown */
+  /** an address; empty: not shown */
   live: string;
+  /** the story itself, opened in a panel, or an address; a line break starts a paragraph; empty: not shown */
   story: string;
 };
 

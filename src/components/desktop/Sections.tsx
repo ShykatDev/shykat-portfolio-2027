@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Arrow, Icon, Out, Stars } from '@/components/bits';
 import { DeviceScene } from '@/components/DeviceScene';
 import { Jobs } from '@/components/Jobs';
+import { StoryLink } from '@/components/Story';
 import { site } from '@/content/site';
 import { Letters } from '@/lib/text';
 import { goTo, link } from '@/motion/go';
@@ -215,10 +216,10 @@ export function Work() {
               {(p.story || p.live) && (
                 <nav aria-label={`${p.name} links`}>
                   {p.story && (
-                    <Out href={p.story}>
+                    <StoryLink project={p}>
                       {site.workLabels.story}
                       <i className="long-arrow" aria-hidden="true" />
-                    </Out>
+                    </StoryLink>
                   )}
                   {p.live && (
                     <Out href={p.live} className="live">

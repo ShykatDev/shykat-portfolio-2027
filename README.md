@@ -31,6 +31,7 @@ Before launch, fill in there:
 - `general.json`, `url`: the address of the finished site, used for sharing and search.
 - `work.json`: a `result` for each project.
   `story` and `live` links appear only when they are set.
+- `story` of a project is the text itself: it opens in a panel on the site. Write `\n` in it to start a new paragraph. An address (`https://...`) is opened as a link instead.
 
 Good to know while editing:
 
@@ -63,7 +64,8 @@ Push the folder to a Git repository, import it on vercel.com, and deploy. No set
 | `src/gl/shaders/` | The GLSL |
 | `src/dust/` | The dust around the devices, and the small drop beside the status |
 | `src/components/desktop/` | The full stage: 1920 x 1080, scaled to the window |
-| `src/components/phone/` | The normal scrolling page for phones and tall screens |
+| `src/components/phone/` | The page for phones and tall screens: the desktop scenes, set for a narrow page |
+| `src/motion/phoneScroll.ts` | How those scenes move. Under 640 px of height, or with reduced motion, the page just scrolls |
 
 To make a section slower or faster, change its numbers in `map.ts`; the links and side names follow.
 
