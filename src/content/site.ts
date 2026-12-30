@@ -16,7 +16,7 @@ import work from '@/data/work.json';
 /** a section of the page, as named in navigation.json */
 export type SectionId = keyof typeof navigation.sections;
 export type PageLink = { name: string; to: SectionId };
-export type Job = { from: string; to: string; role: string; company: string; text: string; tools: string };
+export type Job = { from: string; to: string; role: string; company: string; /** a picture in public/logos; empty: the first letter */ logo: string; /** a black logo: shown in white */ darkLogo?: boolean; text: string; tools: string };
 export type SkillGroup = { name: string; usedIn: string[]; now: string[]; before: string[] };
 export type Device = 'laptop' | 'laptop-mirrored' | 'phone';
 export type Project = {
@@ -58,7 +58,8 @@ export const site = {
   projects: work.projects as Project[],
   workLabels: work.labels,
   experience: experience.title,
-  jobs: experience.jobs satisfies Job[],
+  experienceLabels: experience.labels,
+  jobs: experience.jobs satisfies Job[] as Job[],
   skillsTitle: skills.title,
   facts: skills.facts,
   skills: skills.groups satisfies SkillGroup[] as SkillGroup[],

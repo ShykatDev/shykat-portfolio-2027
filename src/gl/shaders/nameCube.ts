@@ -3,6 +3,7 @@ export const NAME_CUBE_VERT = /* glsl */ `
 attribute vec3 aName, aCube; attribute vec4 aRnd; attribute float aMote;
 uniform vec4 view; uniform float uTime, uBurst, uSize, uPix, uSplit, uK, uAng, uTilt, uShow; uniform vec4 uBox;
 varying vec3 vCol; varying float vAlpha, vBlur;
+const float FLYING = 0.18;   // the share of the grains that is seen between the name and the cube
 float hash1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
 vec4 permute4(vec4 x){ return mod(((x * 34.0) + 1.0) * x, 289.0); }
 float snoise(vec3 v){
@@ -65,7 +66,10 @@ void main(){
     vec3 cam = normalize(vec3(0.0, 0.0, 10.0) - (uBox.xyz + q * uBox.w)), on = step(0.9999, ab), sg = sign(aCube);
     float vis = max(max(mix(-1.0, sg.x * dot(vec3(ca, sa * st, -sa * ct), cam), on.x), mix(-1.0, sg.y * dot(vec3(0.0, ct, st), cam), on.y)), mix(-1.0, sg.z * dot(vec3(sa, -ca * st, ca * ct), cam), on.z));
     float face = smoothstep(0.0, 0.05, vis);   // solid: only the sides turned to you are seen
-    lit = mix(1.0 + 1.1 * ek, face * sand * mix(0.62 + 1.5 * max(0.0, dot(n, normalize(vec3(-0.55, 0.55, 0.65)))), 0.95, rim), smoothstep(0.35, 1.0, b1));
+    lit = mix(1.0 + 0.3 * ek, face * sand * mix(0.62 + 1.5 * max(0.0, dot(n, normalize(vec3(-0.55, 0.55, 0.65)))), 0.95, rim), smoothstep(0.35, 1.0, b1));
+    // on the way only some of the grains are seen, so the dust stays light; the rest come back as the cube closes
+    float flying = smoothstep(0.04, 0.30, k) * (1.0 - smoothstep(0.30, 0.95, b1));
+    lit *= mix(1.0, step(hash1(hA * 23.9 + hC * 61.3), FLYING), flying);
   }
 
   // a click blows through all of it with one gust

@@ -27,10 +27,12 @@ export const main = (p: number) => {
 /** Projects: px since "How I work" ended. */
 export const PROJECT_STEP = 700;
 const projectsEnd = 1220 + 120 + (site.projects.length - 1) * PROJECT_STEP + 260 + 420;
+/** How the pictures change: the old one leaves at this share of the speed, the next device starts this many px higher in its picture. */
+export const PARALLAX = { LEAVE: 0.35, DEVICE: 200 };
 export const WORK = { FIRST: 1340, END: projectsEnd };
 export const work = (y: number) => (y < 1200 ? 7550 + (y * 700) / 1200 : 7050 + y);
 
-/** Experience: the first row, and the scroll from one row to the next. */
+/** Experience: where the second job comes in, and the scroll from one job to the next. */
 const FIRST = 1130,
   STEP = 300;
 export const JOBS = {
@@ -38,13 +40,11 @@ export const JOBS = {
   STEP,
   LAST: FIRST + (site.jobs.length - 1) * STEP,
   LENGTH: FIRST + (site.jobs.length - 1) * STEP + 960,
-  TOP: 292,
-  ROW: Math.min(154, 640 / site.jobs.length),
 };
 export const jobs = (x: number) => work(projectsEnd - 60 + x);
 
 /** Skills: one px of scroll moves the list by one px. The heights follow the number of skills in each group. */
-const PANEL = 640,
+const PANEL = 240,
   LEGEND = PANEL + 216;
 let at = LEGEND + 40;
 const groups = site.skills.map((g) => {
@@ -69,7 +69,7 @@ export const SECTIONS: { id: SectionId; name: string; to: number; from: number }
   { id: 'process', name: names.process, to: main(0.7), from: main(0.7) },
   { id: 'work', name: names.work, to: work(WORK.FIRST + 10), from: work(WORK.FIRST + 10) },
   { id: 'experience', name: names.experience, to: jobs(JOBS.LAST + 330), from: jobs(900) },
-  { id: 'skills', name: names.skills, to: skills(760), from: skills(760) },
+  { id: 'skills', name: names.skills, to: skills(1000), from: skills(760) },
   { id: 'contact', name: names.contact, to: TOTAL, from: TOTAL },
 ];
 export type { SectionId };

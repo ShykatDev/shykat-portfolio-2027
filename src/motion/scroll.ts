@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { smooth } from '@/lib/math';
-import { CLOUD, JOBS, jobs, main, PROJECT_STEP, SKILLS, skills, TOTAL, WORK, work } from './map';
+import { CLOUD, JOBS, jobs, main, PARALLAX, PROJECT_STEP, SKILLS, skills, TOTAL, WORK, work } from './map';
 import { S } from './state';
 
 type TL = gsap.core.Timeline;
@@ -211,14 +211,18 @@ function projects(tl: TL, $: Find) {
     at(y0, y1, B.number, { y: 62 });
     at(y0, y0 + d * 0.5, A.text, { autoAlpha: 0, y: 18 });
     at(y0 + d * 0.5, y1, B.text, { autoAlpha: 1, y: 0 });
-    // the pictures are one strip behind the window: the old one goes up, the next comes from below
+    // the old picture sinks back, slower, blurred and darker, while the next one glides over it with a soft upper edge
     if (S.still) {
       at(y0, y1, scenes[i], { autoAlpha: 0 });
       at(y0, y1, scenes[i + 1], { autoAlpha: 1 });
     } else {
       tl.set(scenes[i + 1], { autoAlpha: 1 }, work(y0));
-      at(y0, y1, scenes[i], { yPercent: -100 });
+      at(y0, y1, scenes[i], { yPercent: -100 * PARALLAX.LEAVE, scale: 1.1 });
+      at(y0, y1, scenes[i], { filter: 'blur(14px) brightness(0.4)' }, { filter: 'blur(0px) brightness(1)' });
       at(y0, y1, scenes[i + 1], { yPercent: 0 });
+      at(y0, y1, $('.dv', scenes[i + 1]), { y: 0 }, { y: -PARALLAX.DEVICE });
+      at(y0, y0 + d * 0.5, scenes[i + 1], { '--soft': '170px' }, { '--soft': '0px' });
+      at(y0 + d * 0.5, y1, scenes[i + 1], { '--soft': '0px' });
       tl.set(scenes[i], { autoAlpha: 0 }, work(y1));
     }
     at(y0, y0 + d * 0.42, facts[i], { autoAlpha: 0, y: -24 });
@@ -239,43 +243,44 @@ function projects(tl: TL, $: Find) {
   at(end + 410, end + 510, S.glow, { dim: 0, ease: CUBIC });
 }
 
-/** Experience: the light runs past, the job rises behind it and stays; it comes back for the next. */
+/** Experience: the light flies to the logo of the current job and lights it; then the jobs before it come in, one by one. */
 function experience(tl: TL, $: Find) {
-  gate(tl, $('.experience'), jobs(-20), skills(930));
-  const { FIRST, STEP, LAST, TOP, ROW } = JOBS,
-    rows = $('.xp'),
+  gate(tl, $('.experience'), jobs(-20), skills(260));
+  const { FIRST, STEP, LAST } = JOBS,
+    LEAVE = LAST + 420,
     spark = $('.spark'),
-    title = $('.experience > .title');
+    title = $('.experience > .title'),
+    now = $('.experience .xj-in'),
+    line = $('.experience .xj-line'),
+    label = $('.experience .xj-label'),
+    before = $('.experience .xj-job');
   const at = (a: number, b: number, target: gsap.TweenTarget, to: gsap.TweenVars, from?: gsap.TweenVars) =>
     on(tl, jobs(a), jobs(b), target, to, from);
+  const rise = S.still ? 0 : 60;
   at(0, 300, title, { autoAlpha: 1, filter: 'blur(0px)', ease: CUBIC }, { autoAlpha: 0, filter: 'blur(10px)' });
   at(0, 300, title, { y: 448, ease: CUBIC }, { y: 488 });
   at(420, 820, title, { y: 40, ease: CUBIC, immediateRender: false });
-  on(tl, skills(802), skills(922), title, { autoAlpha: 0, y: -20, ease: 'none' });
   gsap.set(spark, { x: 960, y: 676, opacity: 0 });
   at(480, 560, spark, { opacity: S.still ? 0 : 1 });
-  at(490, FIRST - STEP, spark, { x: 320, y: TOP });
-  rows.forEach((row, i) => {
-    const from = FIRST + (i - 1) * STEP,
-      line = STEP * 0.62;
-    if (i && !S.still) {
-      tl.set(spark, { x: 320, y: TOP + i * ROW }, jobs(from));
-      at(from, from + 20, spark, { opacity: 1 });
-    }
-    at(from + 1, from + line, spark, { x: 1600 });
-    at(from + line * 0.84, from + line * 1.08, spark, { opacity: 0 });
-    $('.xp-g > *', row).forEach((col, k) =>
-      at(
-        from + STEP * (0.16 + 0.1 * k),
-        from + STEP * (0.78 + 0.1 * k),
-        col,
-        { opacity: 1, y: 0, ease: SETTLE },
-        { opacity: 0, y: S.still ? 0 : 74 },
-      ),
-    );
+  at(490, FIRST - STEP, spark, { x: 396, y: 360 }); // the middle of the logo
+  at(FIRST - STEP - 20, FIRST - STEP + 120, spark, { opacity: 0 });
+  now.forEach((el, k) => {
+    const from = FIRST - STEP - 40 + 60 * k;
+    // the logo does not move: it lights up where the light has landed
+    at(from, from + 220, el, { autoAlpha: 1, y: 0, ease: SETTLE }, { autoAlpha: 0, y: k ? rise : 0 });
   });
-  // the whole list leaves together
-  rows.forEach((row, i) => at(LAST + 540 + 24 * i, LAST + 690 + 24 * i, $('.xp-g > *', row), { opacity: 0, y: S.still ? 0 : -34 }));
+  if (before.length) {
+    at(FIRST - 40, LAST + 200, line, { scaleY: 1, ease: 'none' }, { scaleY: 0 });
+    at(FIRST - 40, FIRST + 120, label, { autoAlpha: 1, y: 0, ease: SETTLE }, { autoAlpha: 0, y: rise / 3 });
+  }
+  before.forEach((job, i) => {
+    const from = FIRST + i * STEP;
+    at(from, from + STEP * 0.75, job, { autoAlpha: 1, y: 0, ease: SETTLE }, { autoAlpha: 0, y: rise });
+  });
+  // everything leaves, the title too, before the title of the skills comes up from below
+  at(LEAVE, LEAVE + 150, title, { autoAlpha: 0, y: S.still ? 40 : 0, ease: CUBIC, immediateRender: false });
+  [...now, ...label, ...before].forEach((el, i) => at(LEAVE + 12 * i, LEAVE + 140 + 12 * i, el, { autoAlpha: 0, y: S.still ? 0 : -34 }));
+  at(LEAVE, LEAVE + 160, line, { opacity: 0 });
 }
 
 /** Skills: the title comes first, then the panels pass by like a normal page. */
@@ -290,7 +295,7 @@ function skillList(tl: TL, $: Find) {
   at(762, 1022, title, { scale: 0.4, ease: CUBIC }, { scale: 1 });
   const arrive = (el: Element, top: number, height: number) => {
     at(top, top + 240, el, { autoAlpha: 1, filter: 'blur(0px)', ease: CUBIC }, { autoAlpha: 0, filter: 'blur(8px)' });
-    const gone = 1002 + top + height - 136;
+    const gone = 1002 + top + height - 130;
     if (gone < SKILLS.LENGTH) at(gone - 160, gone, el, { autoAlpha: 0, ease: 'none' });
   };
   const [facts, ...panels] = $('.panel');

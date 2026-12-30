@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Arrow, Icon, Out, Stars } from '@/components/bits';
 import { DeviceScene } from '@/components/DeviceScene';
+import { Jobs } from '@/components/Jobs';
 import { site } from '@/content/site';
 import { statusNow, type Status } from '@/dust/status';
 import { createPhoneWorld } from '@/gl/phone';
@@ -159,11 +160,16 @@ export default function Phone({ live }: { live: boolean }) {
             <p className="in">{site.hero.lines.join(' ')}</p>
             <div className="ph-cta in">
               <a href="#work" className="hero-cta solid">
-                {site.hero.buttons.work}
+                <span>{site.hero.buttons.work}</span>
+                <i>
+                  <Arrow to="down" size={12} />
+                </i>
               </a>
               <a href="#contact" className="hero-cta">
-                {site.hero.buttons.contact}
-                <Arrow size={12} />
+                <span>{site.hero.buttons.contact}</span>
+                <i>
+                  <Arrow size={12} />
+                </i>
               </a>
             </div>
           </div>
@@ -284,21 +290,7 @@ export default function Phone({ live }: { live: boolean }) {
 
         <section className="ph-exp" id="experience" aria-label="Experience">
           <Title lines={site.experience} />
-          {site.jobs.map((j) => (
-            <article key={j.from}>
-              <div className="rise">
-                <p className="ph-date">
-                  {j.from} <span className={j.to === 'to now' ? 'now-dot' : undefined}>{j.to}</span>
-                </p>
-                <h3>
-                  {j.role}
-                </h3>
-                <p className="ph-org">{j.company}</p>
-                <p>{j.text}</p>
-                <p className="faint ph-small">{j.tools}</p>
-              </div>
-            </article>
-          ))}
+          <Jobs rise="rise" />
         </section>
 
         <section className="ph-skills" id="skills" aria-label="Skills">

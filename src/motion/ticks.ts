@@ -3,6 +3,7 @@ import { site } from '@/content/site';
 import { deviceDust } from '@/dust/deviceDust';
 import { doorEye } from '@/gl/layers/door';
 import { door } from './door';
+import { PARALLAX } from './map';
 import { S, view } from './state';
 
 /**
@@ -28,16 +29,18 @@ function sharp(cv: HTMLCanvasElement, w: number, h: number) {
 /** The bars under the steps: calm while you read, a wave while the word changes. */
 export function barsTick(cv: HTMLCanvasElement) {
   const W = 1280,
-    H = 700,
+    UP = 700,
     GAP = 640 / 27,
     STEP = 41,
     last = site.process.steps.length - 1;
   let key = '';
   return () => {
-    const now = `${S.step.toFixed(4)} ${S.bars.toFixed(4)} ${S.glow.x.toFixed(0)} ${view.scale}`;
+    const now = `${S.step.toFixed(4)} ${S.bars.toFixed(4)} ${S.glow.x.toFixed(0)} ${view.scale} ${view.y}`;
     if (now === key) return;
     key = now;
-    const { x } = sharp(cv, W, H),
+    // the stage may be lower than the window: the bars run on to its edge, as --over in Desktop.tsx
+    const H = UP + Math.ceil(-Math.min(0, view.y)) + 1,
+      { x } = sharp(cv, W, H),
       sp = S.step,
       energy = Math.sin(Math.PI * (sp % 1)),
       away = Math.abs(S.glow.x - 960) > 1;
@@ -55,7 +58,7 @@ export function barsTick(cv: HTMLCanvasElement) {
       const h = (m === 0 ? base * (1 - 0.18 * energy) : base * (1 + energy * (0.3 + 0.55 * (wave + 1)) * (m <= 2 ? 0.35 : 1))) * S.bars;
       const a = (m === 0 ? 0.62 : m <= 2 ? 0.32 : 0.17) * (1 - 0.62 * Math.pow(Math.min(1, Math.abs(X - 640) / 640), 1.3));
       x.fillStyle = `rgba(232,246,247,${a.toFixed(3)})`;
-      x.fillRect(clamp(Math.round(X), 0, W - 1), H - h, 1, h);
+      x.fillRect(clamp(Math.round(X), 0, W - 1), UP - h, 1, H - UP + h);
     }
   };
 }
@@ -174,7 +177,9 @@ export function projectDustTick(cv: HTMLCanvasElement, scenes: HTMLElement[]) {
       want = smooth((near - 0.3) * 2.2) * S.projectDust;
     rise = open === n ? rise + (want - rise) * (1 - Math.exp(-dt * (want > rise ? 0.9 : 7))) : 0;
     open = n;
-    cv.style.transform = S.still ? '' : `translateY(${((n - S.project) * 618).toFixed(1)}px)`;
+    // it moves with the device: slower than the scroll on the way out, and on the way in
+    const off = n - S.project;
+    cv.style.transform = S.still ? '' : `translateY(${(off * (off < 0 ? 618 * PARALLAX.LEAVE : 618 - PARALLAX.DEVICE)).toFixed(1)}px)`;
     if (skip++ % 2) return; // thirty frames a second are enough for still air
     if (!shown) cv.style.visibility = 'inherit';
     shown = true;

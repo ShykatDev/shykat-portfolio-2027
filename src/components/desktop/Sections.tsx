@@ -1,10 +1,11 @@
 import type { MouseEvent } from 'react';
 import { Arrow, Icon, Out, Stars } from '@/components/bits';
 import { DeviceScene } from '@/components/DeviceScene';
+import { Jobs } from '@/components/Jobs';
 import { site } from '@/content/site';
 import { Letters } from '@/lib/text';
 import { goTo, link } from '@/motion/go';
-import { JOBS, PROJECT_STEP, SKILLS, WORK, work } from '@/motion/map';
+import { PROJECT_STEP, SKILLS, WORK, work } from '@/motion/map';
 
 export function Hero() {
   return (
@@ -32,11 +33,16 @@ export function Hero() {
           </p>
           <div>
             <a {...link('work')} className="hero-cta solid up" data-at="0.615">
-              {site.hero.buttons.work}
+              <span>{site.hero.buttons.work}</span>
+              <i>
+                <Arrow to="down" size={12} />
+              </i>
             </a>
             <a {...link('contact')} className="hero-cta up" data-at="0.65">
-              {site.hero.buttons.contact}
-              <Arrow size={12} />
+              <span>{site.hero.buttons.contact}</span>
+              <i>
+                <Arrow size={12} />
+              </i>
             </a>
           </div>
         </div>
@@ -240,28 +246,7 @@ export function Experience() {
           {site.experience[1]}
         </span>
       </h2>
-      <div className="xl">
-        {site.jobs.map((j, i) => (
-          <article className="xp" key={j.from} style={{ top: JOBS.TOP + i * JOBS.ROW, height: JOBS.ROW }}>
-            <div className="xp-g">
-              <p className="xp-d">
-                <span>{j.from}</span>
-                <span className={j.to === 'to now' ? 'now-dot' : undefined}>{j.to}</span>
-              </p>
-              <div>
-                <h3>
-                  {j.role}
-                </h3>
-                <p className="xp-o">{j.company}</p>
-              </div>
-              <div>
-                <p className="xp-t">{j.text}</p>
-                <p className="xp-k">{j.tools}</p>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <Jobs />
       <i aria-hidden="true" className="spark" />
     </section>
   );

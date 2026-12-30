@@ -24,7 +24,7 @@ export function Icon({ name, size = 16 }: { name: string; size?: number }) {
   );
 }
 
-const PATHS = { out: 'M7 17L17 7M8 7h9v9', up: 'M12 19V5M5 12l7-7 7 7' };
+const PATHS = { out: 'M7 17L17 7M8 7h9v9', up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7' };
 export const Arrow = ({ to = 'out', size = 11 }: { to?: keyof typeof PATHS; size?: number }) => (
   <svg
     aria-hidden="true"

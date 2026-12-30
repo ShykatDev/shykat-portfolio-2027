@@ -30,8 +30,17 @@ canvas { display: block; }
 .stars { display: flex; gap: 3px; }
 .glass { background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.01) 55%), rgba(6,12,14,.55); -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
 .glass-sheet, .card-glass { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.01) 55%), rgba(5,10,12,.62); -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%); }
-.hero-cta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border: 1px solid rgba(255,255,255,.28); font-size: var(--t13, 14px); font-weight: var(--weight-medium); letter-spacing: .04em; background: rgba(255,255,255,.02); transition: background .25s ease, color .25s ease, border-color .25s ease; }
-.hero-cta.solid, .hero-cta:hover { background: #ededed; color: #0b1012; border-color: #ededed; }
+/* a button in two cells: its words, then a square with the arrow */
+.hero-cta { display: inline-flex; height: 44px; border: 1px solid rgba(255,255,255,.28); font-size: var(--t13, 14px); font-weight: var(--weight-medium); letter-spacing: .02em; color: #edf5f5; background: rgba(255,255,255,.02); transition: border-color .25s ease; }
+.hero-cta > * { display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease; }
+.hero-cta > span { padding: 0 20px; }
+.hero-cta > i { flex: none; width: 43px; border-left: 1px solid rgba(255,255,255,.28); }
+.hero-cta svg { transition: transform .25s ease; }
+.hero-cta.solid > span, .hero-cta:hover > * { background: #edf5f5; color: #0b1012; }
+.hero-cta:hover { border-color: #edf5f5; }
+.hero-cta:hover > i { border-left-color: rgba(11,16,18,.25); }
+.hero-cta:hover svg { transform: translate(2px, -2px); }
+.hero-cta.solid:hover svg { transform: translateY(2px); }
 :is(a, button, li):focus-visible { outline: 2px solid #ededed; outline-offset: 4px; }
 .letter-mark { font-size: 12px; font-weight: var(--weight-semibold); }
 .chip { font-weight: var(--weight-medium); display: flex; align-items: center; gap: 10px; height: 36px; padding-right: 8px; font-size: var(--t12, 13px); line-height: 1.2; color: #98a3a3; }

@@ -1,0 +1,58 @@
+/* ---- the jobs, on both pages. Sizes here are for the phone; .desk makes them larger for the stage. */
+.xj-logo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-family: var(--font-heading); font-weight: var(--weight-subtitle); font-size: 26px; line-height: 1; color: #e6eeee; }
+/* logos are grey until you point at their job */
+/* the small ones carry a margin of their own, so they are drawn larger than their place */
+.xj-logo img { flex: none; width: 124%; height: 124%; object-fit: contain; filter: grayscale(1) brightness(1.5); opacity: .9; transition: filter .5s ease, opacity .5s ease; }
+:is(.xj-head, .xj-firm):hover .xj-logo img { filter: none; opacity: 1; }
+/* a black logo cannot be seen on this page: it is always white, and only gets brighter */
+.xj-logo.xj-dark img, :is(.xj-head, .xj-firm):hover .xj-logo.xj-dark img { filter: invert(1); }
+.xj-head { display: flex; align-items: center; gap: 20px; }
+.xj-head .xj-logo { width: 76px; height: 60px; font-size: 48px; filter: drop-shadow(0 0 14px rgba(190,228,233,.45)); }
+.xj-head .xj-logo img { width: 100%; height: auto; }
+.xj-co { font-family: var(--font-heading); font-weight: var(--weight-subtitle); font-size: 22px; line-height: 1.25; letter-spacing: -.02em; color: #f1f6f6; }
+.xj-since { font-weight: var(--weight-medium); display: flex; flex-wrap: wrap; column-gap: 12px; margin-top: 4px; font-size: 14px; line-height: 1.5; color: #d3dbdb; }
+.xj-since span:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: #f4fcfc; box-shadow: 0 0 12px rgba(220,242,244,.9); vertical-align: 2px; }
+.xj-since span + span { color: #a3afaf; font-weight: var(--weight-regular); }
+.xj .xj-now h3.xj-role { margin-top: 26px; font-weight: var(--weight-title); font-size: clamp(46px, 14vw, 84px); line-height: 1.04; letter-spacing: -.04em; color: #f4fafa; }
+.xj-text { margin-top: 20px; font-size: 17px; line-height: 1.55; color: #d3dbdb; text-wrap: pretty; }
+.xj-tools { margin-top: 12px; font-size: 14px; line-height: 1.55; color: #a3afaf; text-wrap: pretty; }
+
+.xj-before { position: relative; margin-top: 64px; }
+.xj-line { display: none; }
+.xj-label { font-weight: var(--weight-medium); font-size: 14px; line-height: 20px; color: #a9b4b4; }
+.xj-group { margin-top: 26px; }
+.xj-firm { display: flex; align-items: center; gap: 16px; }
+.xj .xj-group .xj-firm h3 { flex: 1; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; color: #f1f6f6; }
+.xj-firm > span:last-child { flex: none; font-size: 14px; color: #a3afaf; }
+/* a dot under the logo, and the line that ties the roles to it */
+.xj-item { position: relative; padding: 16px 0 6px 60px; }
+.xj-item::before { content: ''; position: absolute; left: 21.5px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.1)); }
+.xj-job:last-child .xj-item::before { bottom: auto; height: 26px; }
+.xj-item::after { content: ''; position: absolute; left: 19px; top: 24px; width: 6px; height: 6px; border-radius: 50%; background: #f4fcfc; box-shadow: 0 0 10px rgba(220,242,244,.8); }
+.xj-what { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; font-size: 15px; line-height: 1.5; color: #a3afaf; }
+.xj-what strong { font-weight: var(--weight-medium); color: #edf2f2; }
+.xj-what + p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: #bcc7c7; text-wrap: pretty; }
+
+/* ---- on the stage: the current job at the left, the others behind a line of the page */
+.desk .xj-now { position: absolute; left: 344px; top: 308px; width: 700px; }
+.desk :is(.xj-head, .xj-firm) { pointer-events: auto; }
+.desk .xj-head { gap: 28px; width: max-content; }
+.desk .xj-head .xj-logo { width: 104px; height: 104px; font-size: 72px; }
+.desk .xj-co { font-size: 34px; }
+.desk .xj-since { font-size: var(--t15); }
+.desk .xj .xj-now h3.xj-role { margin-top: 30px; font-size: 118px; }
+.desk .xj-text { width: 520px; margin-top: 30px; font-size: 20px; }
+.desk .xj-tools { width: 520px; margin-top: 16px; font-size: var(--t14); }
+.desk .xj-before { position: absolute; left: 1087px; top: 308px; width: 512px; margin: 0; padding-left: 24px; }
+.desk .xj-line { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(236,248,249,.75), rgba(236,248,249,.08)); transform-origin: 50% 0; }
+.desk .xj-label { font-size: var(--t14); }
+.desk .xj-group { margin-top: 30px; }
+.desk .xj-logo { width: 48px; height: 48px; font-size: 21px; }
+.desk .xj-firm { gap: 18px; }
+.desk .xj .xj-group .xj-firm h3 { font-size: 28px; white-space: nowrap; }
+.desk .xj-firm > span:last-child { font-size: var(--t14); }
+.desk .xj-item { padding: 18px 0 6px 66px; }
+.desk .xj-item::before { left: 23.5px; }
+.desk .xj-item::after { left: 21px; top: 27px; }
+.desk .xj-what { font-size: var(--t15); }
+.desk .xj-what + p { font-size: var(--t15); }

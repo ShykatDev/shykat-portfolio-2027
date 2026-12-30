@@ -19,7 +19,7 @@ The content is in **`src/data/`**, one JSON file for each section:
 | `about.json` | Role, years, approach, focus and the short skill list |
 | `process.json` | "How I work" and its steps |
 | `work.json` | The projects |
-| `experience.json` | The jobs, newest first; up to five fit on one screen |
+| `experience.json` | The jobs, newest first: the first is shown large, the others as a list beside it (about four fit) |
 | `skills.json` | The facts, and the skill groups |
 | `footer.json` | The closing title, status, place, page links and copyright line |
 
@@ -36,7 +36,8 @@ Good to know while editing:
 
 - `device` in `work.json` is `laptop`, `laptop-mirrored` or `phone`. `screen` is a picture in `public/work`: 1600 x 1000 for a laptop, 264 x 572 or larger for a phone.
 - Tools and skills get their icon by name from `src/content/icons.ts`; a name that is not there shows its first two letters.
-- The dot beside the current job appears when its `to` is exactly `to now`.
+- Jobs: write months as `Nov 2025`, and `to now` for the current one; the lengths are counted from them. Jobs at the same company, one after the other, share one heading.
+- `logo` of a job is a picture in `public/logos`, for example `/logos/repliq.svg`. It is grey until you point at it. Empty: the first letter of the company. Add `"darkLogo": true` for a black logo, so it is always shown in white.
 - `to` in a menu is one of the names on the left in `sections` of `navigation.json`: `home`, `about`, `process`, `work`, `experience`, `skills`, `contact`.
 - `{time}`, `{hour}` and `{day}` in `status.json` are filled in by the site.
 - The badge in `hero.json` leads to the link in `general.json` with the same name as its `site`.

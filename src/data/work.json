@@ -9,7 +9,7 @@
       "part": "Design and build",
       "tools": ["Next.js", "Tailwind CSS", "TanStack Query"],
       "device": "phone",
-      "screen": "/work/flow.webp",
+      "screen": "/work/flow.jpg",
       "result": "",
       "live": "https://pulse-expense.vercel.app/",
       "story": ""
@@ -39,6 +39,19 @@
       "result": "",
       "live": "https://rundown.co.design",
       "story": ""
+    },
+    {
+      "name": "COpresentation",
+      "kind": "Pitch deck platform",
+      "line": "From a client's website to a finished pitch",
+      "text": "Pitch decks researched, written and designed with AI, then edited on a canvas, presented live and shared by link.",
+      "part": "Product, design and full-stack build",
+      "tools": ["Next.js", "React", "NestJS", "Supabase", "Three.js", "Claude API"],
+      "device": "laptop-mirrored",
+      "screen": "/work/presentations.png",
+      "result": "",
+      "live": "https://presentations.co.design",
+      "story": "COdesign's project managers built their client pitches in Canva. COpresentation replaces it with a system of our own: give it a client's website and it researches them, then writes a first draft in a house template. The team edits every element on the canvas, adds past work and references from shared libraries, and sends one link that shows which slides the client spent time on. Decks made elsewhere can be imported from HTML or PDF, and Claude can connect directly to build and change decks."
     }
   ],
   "labels": {
